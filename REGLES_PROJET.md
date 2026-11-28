@@ -48,7 +48,7 @@
 - **Composants :** `PascalCase` (`CarteProjet`)
 - **Variables et fonctions :** `camelCase`
 - **Tables et colonnes de la base :** en français, minuscules avec tirets bas (`projets`, `liens_sociaux`)
-- **Commentaires et messages de commit :- **Commentaires :** en français, courts et clairs. **Messages de commit :** clairs. Bolt crée ses commits automatiquement (en anglais, non modifiables) ; mes propres commits, faits sur GitHub, sont en français.
+- **Commentaires :** en français, courts et clairs. **Messages de commit :** clairs. Bolt crée ses commits automatiquement (en anglais, non modifiables) ; mes propres commits, faits sur GitHub, sont en français.
 - Un commit après chaque étape validée
 
 ## 5. Règles de sécurité
