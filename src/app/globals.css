@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    background-color: theme("colors.fond.clair");
+    color: theme("colors.texte.principal");
+  }
+
+  .dark {
+    background-color: theme("colors.fond.sombre");
+    color: theme("colors.texte.sur-sombre");
+  }
+}
+
+/* Respect de la préférence « réduire les animations » (REGLES_DESIGN.md §7) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
