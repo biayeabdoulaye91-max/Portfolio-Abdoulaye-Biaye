@@ -25,3 +25,11 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Focus clavier visible (REGLES_DESIGN.md §5 et §8) : contour de 2 px en accent */
+@layer base {
+  *:focus-visible {
+    outline: 2px solid theme("colors.accent.DEFAULT");
+    outline-offset: 2px;
+  }
+}

@@ -40,6 +40,11 @@ const config: Config = {
         succes: "#15803D",
         erreur: "#B91C1C",
         avertissement: "#A16207",
+        // Couleurs grises pour bouton désactivé et bordure de champ (REGLES_DESIGN.md §5)
+        gris: {
+          clair: "#E5E7EB",
+          moyen: "#6B7280",
+        },
       },
       // Tailles de texte (REGLES_DESIGN.md §3) : mobile / ordinateur
       fontSize: {
@@ -61,6 +66,11 @@ const config: Config = {
         pilule: "9999px",
         carte: "16px",
         champ: "12px",
+      },
+      // Ombres des cartes de projet (REGLES_DESIGN.md §5) : légère, plus marquée au survol
+      boxShadow: {
+        carte: "0 1px 3px 0 rgba(11, 15, 20, 0.08), 0 1px 2px 0 rgba(11, 15, 20, 0.04)",
+        "carte-survol": "0 4px 12px 0 rgba(11, 15, 20, 0.12), 0 2px 4px 0 rgba(11, 15, 20, 0.06)",
       },
       // Animations douces (REGLES_DESIGN.md §7)
       transitionDuration: {
