@@ -30,6 +30,8 @@
 | Succès | `#15803D` |
 | Erreur | `#B91C1C` |
 | Avertissement | `#A16207` |
+| Gris clair (bouton désactivé) | `#E5E7EB` |
+| Gris moyen (bordure de champ, texte désactivé) | `#6B7280` |
 
 - **Mode sombre :** fond `#0B0F14`, texte `#F3F4F6`, accent `#42A9F5`.
 - **Règle de contraste :** le texte doit rester lisible sur chaque fond. Le bleu ciel `#42A9F5` n'est jamais utilisé pour du texte ou un bouton sur fond clair.
