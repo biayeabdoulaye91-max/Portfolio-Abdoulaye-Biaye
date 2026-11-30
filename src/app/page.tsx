@@ -3,6 +3,7 @@ import { PiedPage } from "@/components/public/pied-page";
 import { Hero } from "@/components/public/hero";
 import { APropos } from "@/components/public/a-propos";
 import { Competences } from "@/components/public/competences";
+import { Projets } from "@/components/public/projets";
 
 export default function Page() {
   return (
@@ -13,6 +14,7 @@ export default function Page() {
         <Hero />
         <APropos />
         <Competences />
+        <Projets />
       </main>
 
       <PiedPage />
