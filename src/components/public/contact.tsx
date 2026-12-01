@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, MessageCircle, Instagram, Send, AlertCircle, type LucideIcon } from "lucide-react";
+import { Mail, MessageCircle, Instagram, Linkedin, Send, AlertCircle, type LucideIcon } from "lucide-react";
 import { Conteneur } from "@/components/ui/conteneur";
 import { Bouton } from "@/components/ui/bouton";
 
@@ -10,6 +10,7 @@ const email = "abdoulaye.biaye.ref@gmail.com";
 const whatsappNumero = "+221 71 144 41 18";
 const whatsappLien = "https://wa.me/221711444118";
 const instagramLien = "https://www.instagram.com/abdoulaye_biaye07";
+const linkedinLien = "https://www.linkedin.com/in/abdoulaye-biaye-98a898348/";
 
 // Champ de formulaire selon les règles : 48px de haut, arrondi 12px, bordure gris moyen (REGLES_DESIGN.md §5)
 const styleChamp =
@@ -149,6 +150,13 @@ export function Contact() {
               label="Instagram"
               valeur="@abdoulaye_biaye07"
               href={instagramLien}
+              externe
+            />
+            <LienCoordonnees
+              icone={Linkedin}
+              label="LinkedIn"
+              valeur="Abdoulaye Biaye"
+              href={linkedinLien}
               externe
             />
           </div>

@@ -23,7 +23,7 @@ type LienSocial = {
 // Liens sociaux provisoires (temporaire)
 const liensSociauxParDefaut: LienSocial[] = [
   { label: "GitHub", href: "#", icone: Github },
-  { label: "LinkedIn", href: "#", icone: Linkedin },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/abdoulaye-biaye-98a898348/", icone: Linkedin },
   { label: "Email", href: "#", icone: Mail },
 ];
 
