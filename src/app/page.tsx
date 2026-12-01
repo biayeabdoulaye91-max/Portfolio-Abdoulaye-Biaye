@@ -5,6 +5,7 @@ import { APropos } from "@/components/public/a-propos";
 import { Competences } from "@/components/public/competences";
 import { Projets } from "@/components/public/projets";
 import { Experiences } from "@/components/public/experiences";
+import { Contact } from "@/components/public/contact";
 
 export default function Page() {
   return (
@@ -17,6 +18,7 @@ export default function Page() {
         <Competences />
         <Projets />
         <Experiences />
+        <Contact />
       </main>
 
       <PiedPage />
