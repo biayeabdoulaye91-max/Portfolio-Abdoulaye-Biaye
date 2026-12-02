@@ -1,19 +1,7 @@
--- Le serveur est le seul à pouvoir insérer des messages publics.
-create table if not exists public.messages (
-  id uuid primary key default gen_random_uuid(),
-  nom text not null,
-  email text not null,
-  message text not null,
-  created_at timestamptz not null default now()
-);
+-- La table contact_messages existe déjà : on conserve ses données et son schéma.
+alter table public.contact_messages enable row level security;
 
-alter table public.messages add column if not exists nom text;
-alter table public.messages add column if not exists email text;
-alter table public.messages add column if not exists message text;
-alter table public.messages add column if not exists created_at timestamptz not null default now();
-alter table public.messages enable row level security;
-
--- Supprime les politiques d’insertion publiques existantes sur cette table.
+-- Seul le serveur pourra désormais insérer les messages du formulaire.
 do $$
 declare
   politique record;
@@ -22,17 +10,17 @@ begin
     select policyname
     from pg_policies
     where schemaname = 'public'
-      and tablename = 'messages'
+      and tablename = 'contact_messages'
       and cmd = 'INSERT'
       and roles && array['anon', 'public']::name[]
   loop
-    execute format('drop policy if exists %I on public.messages', politique.policyname);
+    execute format('drop policy if exists %I on public.contact_messages', politique.policyname);
   end loop;
 end;
 $$;
 
-revoke insert on public.messages from public, anon, authenticated;
-grant insert on public.messages to service_role;
+revoke insert on public.contact_messages from public, anon, authenticated;
+grant insert on public.contact_messages to service_role;
 
 -- Limiteur atomique partagé entre les instances du serveur Next.js.
 create table if not exists public.limites_contact (
@@ -56,7 +44,6 @@ create or replace function public.limiter_envoi_contact(
 )
 returns boolean
 language plpgsql
-security definer
 set search_path = ''
 as $$
 declare
