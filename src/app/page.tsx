@@ -5,6 +5,7 @@ import { APropos } from "@/components/public/a-propos";
 import { Competences } from "@/components/public/competences";
 import { Projets } from "@/components/public/projets";
 import { Experiences } from "@/components/public/experiences";
+import { Certifications } from "@/components/public/certifications";
 import { Contact } from "@/components/public/contact";
 import { chargerImagesPubliees } from "@/lib/medias-publics";
 import { chargerContenusPublies } from "@/lib/contenus-publics";
@@ -42,6 +43,7 @@ export default async function Page() {
         <Competences competences={modeAdminActif ? contenus.competences : undefined} />
         <Projets images={images} projets={modeAdminActif ? contenus.projets : undefined} />
         <Experiences experiences={modeAdminActif ? contenus.experiences : undefined} />
+        <Certifications elements={contenus.certifications} />
         <Contact profil={profil} liensSociaux={profil ? contenus.liensSociaux : undefined} />
       </main>
 

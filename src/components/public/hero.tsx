@@ -5,9 +5,20 @@ import type { ProfilPublie } from "@/lib/contenus-publics";
 import type { Langue } from "@/lib/localisation";
 
 // Section Hero (REGLES_DESIGN.md §5 et §7)
+function libelleDisponibilite(statut: string | null | undefined, langue: Langue) {
+  const libelles: Record<string, { fr: string; en: string }> = {
+    en_poste: { fr: "En poste", en: "Employed" },
+    en_stage: { fr: "En stage", en: "Internship" },
+    disponible: { fr: "Disponible", en: "Available" },
+    freelance: { fr: "Disponible en freelance", en: "Available for freelance" },
+  };
+  const item = statut ? libelles[statut] : undefined;
+  return item ? (langue === "en" ? item.en : item.fr) : null;
+}
 // Mobile : une colonne, photo au-dessus du texte
 // Ordinateur : deux colonnes, texte à gauche, photo à droite
 export function Hero({ photo, profil, langue = "fr" }: { photo?: ImagePortfolio; profil?: ProfilPublie | null; langue?: Langue }) {
+  const badge = libelleDisponibilite(profil?.statut_professionnel, langue);
   return (
     <section className="py-16 md:py-24" aria-labelledby="hero-titre">
       <Conteneur>
@@ -17,6 +28,9 @@ export function Hero({ photo, profil, langue = "fr" }: { photo?: ImagePortfolio;
             <p className="text-petit font-medium text-accent">
               {profil?.titre ?? (langue === "en" ? "Community Manager & Digital Project Manager" : "Community Manager & Chef de projet digital")}
             </p>
+            {badge && <p className="w-fit rounded-pilule border border-gris-clair bg-secondaire px-4 py-2 text-petit font-medium text-accent" role="status">{badge}</p>}
+
+            {badge && <p className="w-fit rounded-pilule border border-gris-clair bg-secondaire px-4 py-2 text-petit font-medium text-accent" role="status">{badge}</p>}
 
             {/* Titre principal (h1) */}
             <h1
