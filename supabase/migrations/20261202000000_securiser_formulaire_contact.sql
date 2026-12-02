@@ -8,7 +8,7 @@ declare
 begin
   for politique in
     select policyname
-    from pg_policies
+    from pg_catalog.pg_policies
     where schemaname = 'public'
       and tablename = 'contact_messages'
       and cmd = 'INSERT'
@@ -50,8 +50,9 @@ declare
   nombre_actuel integer;
 begin
   if p_empreinte_ip is null
-     or length(p_empreinte_ip) <> 64
+     or pg_catalog.length(p_empreinte_ip) <> 64
      or p_debut_fenetre is null
+     or p_limite is null
      or p_limite < 1
      or p_limite > 100 then
     return false;
@@ -60,11 +61,11 @@ begin
   delete from public.limites_contact
   where debut_fenetre < pg_catalog.now() - interval '24 hours';
 
-  insert into public.limites_contact (empreinte_ip, debut_fenetre, nombre_envois)
+  insert into public.limites_contact as cible (empreinte_ip, debut_fenetre, nombre_envois)
   values (p_empreinte_ip, p_debut_fenetre, 1)
   on conflict (empreinte_ip, debut_fenetre)
-  do update set nombre_envois = public.limites_contact.nombre_envois + 1
-  where public.limites_contact.nombre_envois < p_limite
+  do update set nombre_envois = cible.nombre_envois + 1
+  where cible.nombre_envois < p_limite
   returning nombre_envois into nombre_actuel;
 
   return nombre_actuel is not null;
