@@ -45,7 +45,6 @@ type ProjetsProps = {
   medias?: MediaPortfolio[];
 };
 
-// Section Projets (REGLES_DESIGN.md §4 et §7)
 export function Projets({ projets = [], medias = [] }: ProjetsProps) {
   const projetsAffiches = projets.length > 0 ? projets : projetsDeSecours;
 
@@ -64,24 +63,28 @@ export function Projets({ projets = [], medias = [] }: ProjetsProps) {
         </h2>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projetsAffiches.map((projet) => (
-            <CarteProjet
-              key={projet.slug}
-              titre={projet.titre}
-              description={projet.description_courte ?? ""}
-              technologies={projet.technologies ?? []}
-              lienDemo={projet.url_demo ?? undefined}
-              lienCode={projet.url_code ?? undefined}
-              imageSrc={trouverImageProjet(medias, projet.slug)}
-              imageAlt={
-                medias.find((media) => {
-                  const image = trouverImageProjet([media], projet.slug);
-                  return Boolean(image);
-                })?.texte_alternatif ??
-                `Capture d'écran du projet ${projet.titre}`
-              }
-            />
-          ))}
+          {projetsAffiches.map((projet) => {
+            const media = medias.find(
+              (element) =>
+                trouverImageProjet([element], projet.slug) !== null,
+            );
+
+            return (
+              <CarteProjet
+                key={projet.slug}
+                titre={projet.titre}
+                description={projet.description_courte ?? ""}
+                technologies={projet.technologies ?? []}
+                lienDemo={projet.url_demo ?? undefined}
+                lienCode={projet.url_code ?? undefined}
+                imageSrc={trouverImageProjet(medias, projet.slug) ?? undefined}
+                imageAlt={
+                  media?.texte_alternatif ??
+                  `Capture d'écran du projet ${projet.titre}`
+                }
+              />
+            );
+          })}
         </div>
       </Conteneur>
     </section>
