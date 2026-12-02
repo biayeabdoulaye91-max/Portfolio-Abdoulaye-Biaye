@@ -100,8 +100,8 @@ export async function POST(request: Request) {
   }
 
   const urlSupabase = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
-  const cleService = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!urlSupabase || !cleService) {
+  const cleSecrete = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!urlSupabase || !cleSecrete) {
     return reponseErreur(503, "Service temporairement indisponible.");
   }
 
@@ -114,13 +114,15 @@ export async function POST(request: Request) {
     return reponseErreur(503, "Service temporairement indisponible.");
   }
 
-  const empreinteIp = createHmac("sha256", cleService).update(adresseIp).digest("hex");
+  const empreinteIp = createHmac("sha256", cleSecrete).update(adresseIp).digest("hex");
   const debutFenetre = new Date(
     Math.floor(Date.now() / DUREE_FENETRE_MS) * DUREE_FENETRE_MS,
   ).toISOString();
+
+  // Les clés secrètes sb_secret_* sont des clés API, pas des JWT :
+  // elles doivent être envoyées dans apikey, sans en-tête Authorization Bearer.
   const entetesSupabase = {
-    apikey: cleService,
-    Authorization: `Bearer ${cleService}`,
+    apikey: cleSecrete,
     "Content-Type": "application/json",
   };
 
