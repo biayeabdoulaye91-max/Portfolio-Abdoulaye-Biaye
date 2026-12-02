@@ -10,12 +10,12 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const SECTIONS = {
-  profil: ["nom", "nom_en", "titre", "titre_en", "accroche", "accroche_en", "presentation", "presentation_en", "email", "whatsapp", "cv_chemin", "photo_confirmee", "statut"],
+  profil: ["nom", "nom_en", "titre", "titre_en", "accroche", "accroche_en", "presentation", "presentation_en", "email", "whatsapp", "cv_chemin", "photo_confirmee", "statut_professionnel", "statut"],
   competences: ["nom", "nom_en", "categorie", "categorie_en", "niveau", "ordre", "statut"],
   projets: ["slug", "titre", "titre_en", "description_courte", "description_courte_en", "description", "description_en", "technologies", "technologies_en", "url_demo", "url_code", "ordre", "statut"],
   experiences: ["type", "poste", "poste_en", "organisation", "organisation_en", "description", "description_en", "debut", "fin", "en_cours", "ordre", "statut"],
   liens_sociaux: ["plateforme", "plateforme_en", "libelle", "libelle_en", "url", "ordre", "statut"],
-  apparence: ["theme_initial", "contenu_admin_actif"],
+  apparence: ["theme_initial", "contenu_admin_actif", "maintenance_active"],
   seo: ["titre", "titre_en", "description", "description_en", "image_og_chemin"],
 } as const;
 
@@ -45,7 +45,7 @@ function nettoyerValeurs(section: Section, input: unknown): Valeurs | null {
     if (!(cle in source)) continue;
     const valeur = source[cle];
 
-    if (["photo_confirmee", "en_cours", "contenu_admin_actif"].includes(cle)) {
+    if (["photo_confirmee", "en_cours", "contenu_admin_actif", "maintenance_active"].includes(cle)) {
       if (typeof valeur !== "boolean") return null;
       resultat[cle] = valeur;
       continue;
@@ -69,7 +69,7 @@ function nettoyerValeurs(section: Section, input: unknown): Valeurs | null {
     const texte = valeur.trim();
     const limites: Record<string, number> = {
       nom: 160, titre: 180, accroche: 320, presentation: 3000, email: 254,
-      whatsapp: 20, cv_chemin: 500, categorie: 80, slug: 100, type: 12,
+      whatsapp: 20, cv_chemin: 500, categorie: 80, slug: 100, type: 12, statut_professionnel: 20,
       description_courte: 320, description: 5000, url_demo: 500,
       url_code: 500, poste: 160, organisation: 160, debut: 10,
       fin: 10, plateforme: 80, libelle: 120, url: 500,
@@ -92,6 +92,7 @@ function nettoyerValeurs(section: Section, input: unknown): Valeurs | null {
   const statut = resultat.statut;
   if (statut !== undefined && !["brouillon", "publie", "archive"].includes(String(statut))) return null;
   if (section === "profil" && statut !== undefined && !["brouillon", "publie"].includes(String(statut))) return null;
+  if (section === "profil" && resultat.statut_professionnel !== undefined && !["masque", "en_poste", "en_stage", "disponible", "freelance"].includes(String(resultat.statut_professionnel))) return null;
   if (section === "apparence" && resultat.theme_initial !== undefined && !["clair", "sombre"].includes(String(resultat.theme_initial))) return null;
   if (section === "experiences" && resultat.type !== undefined && !["experience", "formation"].includes(String(resultat.type))) return null;
   if (section === "projets") {

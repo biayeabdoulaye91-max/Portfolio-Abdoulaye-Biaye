@@ -18,6 +18,7 @@ const sections: Array<{ id: Section; libelle: string; description: string; champ
   { id: "profil", libelle: "Profil", description: "Coordonnées et présentation. La publication exige une photo confirmée et au moins un moyen de contact.", titre: ["nom"], singleton: true, champs: [
     { cle: "nom", libelle: "Nom affiché", requis: true }, { cle: "nom_en", libelle: "Nom affiché (English)", aide: "Optional. If blank, the French value is used." },
     { cle: "titre", libelle: "Titre professionnel", requis: true }, { cle: "titre_en", libelle: "Titre professionnel (English)", aide: "Optional. If blank, the French value is used." },
+    { cle: "statut_professionnel", libelle: "Badge de disponibilité", type: "choix", options: [{ valeur: "masque", libelle: "Aucun badge" }, { valeur: "en_poste", libelle: "En poste" }, { valeur: "en_stage", libelle: "En stage" }, { valeur: "disponible", libelle: "Disponible" }, { valeur: "freelance", libelle: "Disponible en freelance" }] },
     { cle: "accroche", libelle: "Accroche", type: "zone", requis: true }, { cle: "accroche_en", libelle: "Accroche (English)", type: "zone", aide: "Optional. If blank, the French value is used." },
     { cle: "presentation", libelle: "Présentation", type: "zone" }, { cle: "presentation_en", libelle: "Présentation (English)", type: "zone", aide: "Optional. If blank, the French value is used." },
     { cle: "email", libelle: "E-mail", type: "email", aide: "Laisse vide si tu ne souhaites pas afficher d’e-mail." },
@@ -59,6 +60,7 @@ const sections: Array<{ id: Section; libelle: string; description: string; champ
   { id: "apparence", libelle: "Apparence", description: "Choisis le mode par défaut. Pour basculer le site vers les contenus de l’Admin, publie d’abord un profil complet et au moins un projet vérifié.", titre: ["theme_initial"], singleton: true, champs: [
     { cle: "theme_initial", libelle: "Mode par défaut", type: "choix", options: [{ valeur: "clair", libelle: "Clair" }, { valeur: "sombre", libelle: "Sombre" }] },
     { cle: "contenu_admin_actif", libelle: "Utiliser les contenus publiés de l’Admin sur le site public", type: "case", aide: "Active cette option après avoir publié et vérifié le profil. Les sections utilisent alors uniquement les contenus publiés dans l’Admin." },
+    { cle: "maintenance_active", libelle: "Activer le mode maintenance", type: "case", aide: "Le site public affichera une page de maintenance. L’espace Admin restera accessible." },
   ] },
   { id: "seo", libelle: "SEO", description: "Ces textes seront utilisés dans les aperçus de partage et les résultats de recherche.", titre: ["titre"], singleton: true, champs: [
     { cle: "titre", libelle: "Titre SEO (70 caractères maximum)", maxLength: 70 }, { cle: "titre_en", libelle: "Titre SEO (English, 70 characters maximum)", maxLength: 70, aide: "Optional. If blank, the French value is used." },
@@ -74,7 +76,8 @@ function valeursInitiales(section: typeof sections[number]) {
     else if (champ.cle === "type") valeurs[champ.cle] = "experience";
     else if (champ.cle === "ordre") valeurs[champ.cle] = 0;
     else if (champ.cle === "theme_initial") valeurs[champ.cle] = "clair";
-    else if (champ.cle === "contenu_admin_actif") valeurs[champ.cle] = false;
+    else if (champ.cle === "contenu_admin_actif" || champ.cle === "maintenance_active") valeurs[champ.cle] = false;
+    else if (champ.cle === "statut_professionnel") valeurs[champ.cle] = "masque";
     else if (["photo_confirmee", "en_cours"].includes(champ.cle)) valeurs[champ.cle] = false;
     else if (champ.type === "liste") valeurs[champ.cle] = "";
     else valeurs[champ.cle] = "";
@@ -270,6 +273,7 @@ export function GestionContenu() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/admin" className="inline-flex h-12 items-center gap-2 rounded-champ border-2 border-principale px-5 font-medium transition-colors duration-200 hover:bg-secondaire"><Image size={17} aria-hidden="true" />Médiathèque</Link>
+            <Link href="/admin/ressources" className="inline-flex h-12 items-center rounded-champ border-2 border-principale px-5 font-medium transition-colors duration-200 hover:bg-secondaire">Ressources & certifications</Link>
             <form action="/api/admin/auth/logout" method="post"><button type="submit" className="h-12 rounded-champ border-2 border-principale px-5 font-medium transition-colors duration-200 hover:bg-secondaire">Déconnexion</button></form>
           </div>
         </header>

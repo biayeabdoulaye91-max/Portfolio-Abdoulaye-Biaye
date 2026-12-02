@@ -12,6 +12,7 @@ export type ProfilPublie = {
   email: string | null;
   whatsapp: string | null;
   cv_chemin: string | null;
+  statut_professionnel?: "masque" | "en_poste" | "en_stage" | "disponible" | "freelance" | null;
 };
 
 export type CompetencePubliee = {
@@ -71,8 +72,22 @@ export type SeoPublie = {
   image_og_chemin: string | null;
 };
 
+export type CertificationPubliee = {
+  id: string;
+  titre: string;
+  titre_en?: string | null;
+  organisme: string;
+  organisme_en?: string | null;
+  description: string | null;
+  description_en?: string | null;
+  date_obtention: string;
+  url_verification: string | null;
+  ordre: number;
+};
+
 export type ContenusPublics = {
   contenuAdminActif: boolean;
+  certifications: CertificationPubliee[];
   profil: ProfilPublie | null;
   competences: CompetencePubliee[];
   projets: ProjetPublie[];
@@ -83,6 +98,7 @@ export type ContenusPublics = {
 
 const VIDE: ContenusPublics = {
   contenuAdminActif: false,
+  certifications: [],
   profil: null,
   competences: [],
   projets: [],
@@ -132,6 +148,12 @@ export function appliquerTraductionsAnglaises(contenus: ContenusPublics): Conten
       plateforme: texteAnglais(lien.plateforme_en, lien.plateforme),
       libelle: texteAnglais(lien.libelle_en, lien.libelle),
     })),
+    certifications: contenus.certifications.map((certification) => ({
+      ...certification,
+      titre: texteAnglais(certification.titre_en, certification.titre),
+      organisme: texteAnglais(certification.organisme_en, certification.organisme),
+      description: texteAnglais(certification.description_en, certification.description),
+    })),
     seo: contenus.seo
       ? {
           ...contenus.seo,
@@ -169,18 +191,20 @@ export async function chargerContenusPublies(): Promise<ContenusPublics> {
     }
   }
 
-  const [apparences, profils, competences, projets, experiences, liensSociaux, seo] = await Promise.all([
+  const [apparences, profils, competences, projets, experiences, liensSociaux, seo, certifications] = await Promise.all([
     lire<{ contenu_admin_actif?: boolean }>("apparence", "contenu_admin_actif", "&limit=1"),
-    lire<ProfilPublie>("profil", "nom,nom_en,titre,titre_en,accroche,accroche_en,presentation,presentation_en,email,whatsapp,cv_chemin", "&statut=eq.publie&limit=1", "nom,titre,accroche,presentation,email,whatsapp,cv_chemin"),
+    lire<ProfilPublie>("profil", "nom,nom_en,titre,titre_en,accroche,accroche_en,presentation,presentation_en,email,whatsapp,cv_chemin,statut_professionnel", "&statut=eq.publie&limit=1", "nom,titre,accroche,presentation,email,whatsapp,cv_chemin"),
     lire<CompetencePubliee>("competences", "id,nom,nom_en,categorie,categorie_en,niveau,ordre", "&statut=eq.publie&order=ordre.asc", "id,nom,categorie,niveau,ordre"),
     lire<ProjetPublie>("projets", "id,slug,titre,titre_en,description_courte,description_courte_en,description,description_en,technologies,technologies_en,url_demo,url_code", "&statut=eq.publie&order=ordre.asc", "id,slug,titre,description_courte,description,technologies,url_demo,url_code"),
     lire<ExperiencePubliee>("experiences", "id,type,poste,poste_en,organisation,organisation_en,description,description_en,debut,fin,en_cours,ordre", "&statut=eq.publie&order=ordre.asc", "id,type,poste,organisation,description,debut,fin,en_cours,ordre"),
     lire<LienSocialPublie>("liens_sociaux", "id,plateforme,plateforme_en,libelle,libelle_en,url", "&statut=eq.publie&order=ordre.asc", "id,plateforme,libelle,url"),
     lire<SeoPublie>("seo", "titre,titre_en,description,description_en,image_og_chemin", "&limit=1", "titre,description,image_og_chemin"),
+    lire<CertificationPubliee>("certifications_portfolio", "id,titre,titre_en,organisme,organisme_en,description,description_en,date_obtention,url_verification,ordre", "&order=ordre.asc,date_obtention.desc"),
   ]);
 
   return {
     contenuAdminActif: apparences[0]?.contenu_admin_actif === true,
+    certifications,
     profil: profils[0] ?? null,
     competences,
     projets,

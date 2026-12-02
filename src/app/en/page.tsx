@@ -6,6 +6,7 @@ import { APropos } from "@/components/public/a-propos";
 import { Competences } from "@/components/public/competences";
 import { Projets } from "@/components/public/projets";
 import { Experiences } from "@/components/public/experiences";
+import { Certifications } from "@/components/public/certifications";
 import { Contact } from "@/components/public/contact";
 import { chargerImagesPubliees } from "@/lib/medias-publics";
 import { appliquerTraductionsAnglaises, chargerContenusPublies } from "@/lib/contenus-publics";
@@ -51,6 +52,7 @@ export default async function EnglishPage() {
         <Competences competences={modeAdminActif ? anglais.competences : undefined} langue="en" />
         <Projets images={images} projets={modeAdminActif ? anglais.projets : undefined} langue="en" />
         <Experiences experiences={modeAdminActif ? anglais.experiences : undefined} langue="en" />
+        <Certifications elements={anglais.certifications} langue="en" />
         <Contact profil={profil} liensSociaux={profil ? anglais.liensSociaux : undefined} langue="en" />
       </main>
       <PiedPage langue="en" liensSociauxPublies={modeAdminActif ? anglais.liensSociaux : null} />
