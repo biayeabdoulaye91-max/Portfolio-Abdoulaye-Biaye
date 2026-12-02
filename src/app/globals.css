@@ -33,3 +33,35 @@
     outline-offset: 2px;
   }
 }
+
+/* Palette sombre conforme à REGLES_DESIGN.md. */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body,
+html.dark .bg-fond-clair,
+html.dark .bg-white,
+html.dark .bg-secondaire {
+  background-color: #0B0F14;
+}
+
+html.dark .text-texte-principal,
+html.dark .text-texte-secondaire,
+html.dark .text-principale {
+  color: #F3F4F6;
+}
+
+html.dark .text-accent {
+  color: #42A9F5;
+}
+
+html.dark .border-gris-clair,
+html.dark .border-gris-moyen,
+html.dark .border-principale {
+  border-color: #6B7280;
+}
+
+html.dark [class~="bg-fond-clair/95"] {
+  background-color: rgb(11 15 20 / 95%);
+}

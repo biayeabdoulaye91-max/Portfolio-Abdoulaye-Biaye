@@ -1,21 +1,20 @@
 import { cn } from "@/lib/utils";
+import type { Langue } from "@/lib/localisation";
+import Image from "next/image";
 
 type LogoProps = {
   className?: string;
+  langue?: Langue;
 };
 
-// Monogramme « AB » provisoire (REGLES_DESIGN.md §1) : A blanc, B bleu ciel, sur fond noir
-export function Logo({ className }: LogoProps) {
+export function Logo({ className, langue = "fr" }: LogoProps) {
   return (
-    <span
-      className={cn(
-        "inline-flex h-10 w-10 items-center justify-center rounded-lg bg-principale text-corps font-bold leading-none",
-        className,
-      )}
-      aria-label="Abdoulaye Biaye"
-    >
-      <span className="text-texte-sur-sombre">A</span>
-      <span className="text-accent-logo">B</span>
-    </span>
+    <Image
+      src="/logo-abdoulaye-biaye.png"
+      alt={langue === "en" ? "Logo of Abdoulaye Biaye" : "Logo d’Abdoulaye Biaye"}
+      width={2000}
+      height={1281}
+      className={cn("h-10 w-auto object-contain", className)}
+    />
   );
 }

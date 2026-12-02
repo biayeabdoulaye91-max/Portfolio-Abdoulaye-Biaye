@@ -1,5 +1,7 @@
 import { Share2, KanbanSquare, Palette, Languages, type LucideIcon } from "lucide-react";
 import { Conteneur } from "@/components/ui/conteneur";
+import type { CompetencePubliee } from "@/lib/contenus-publics";
+import type { Langue } from "@/lib/localisation";
 
 // Catégorie de compétences (temporaire — branchée sur la base plus tard)
 type CategorieCompetences = {
@@ -37,10 +39,48 @@ const categories: CategorieCompetences[] = [
   },
 ];
 
+const categoriesEn: CategorieCompetences[] = [
+  {
+    nom: "Social media",
+    icone: Share2,
+    competences: [
+      "End-to-end social media strategy",
+      "Social media management",
+      "Reporting",
+      "Community management",
+    ],
+  },
+  {
+    nom: "Project management",
+    icone: KanbanSquare,
+    competences: ["Scrum agile methodology"],
+  },
+  {
+    nom: "Design",
+    icone: Palette,
+    competences: ["Graphic design", "UI/UX", "Branding", "Figma", "Balsamiq"],
+  },
+  {
+    nom: "Languages",
+    icone: Languages,
+    competences: ["French", "English"],
+  },
+];
+
 // Section Compétences (REGLES_DESIGN.md §4, §5 et §7)
 // Mobile : une catégorie par ligne
 // Tablette et ordinateur : deux colonnes
-export function Competences() {
+export function Competences({ competences, langue = "fr" }: { competences?: CompetencePubliee[]; langue?: Langue }) {
+  const categoriesActives: CategorieCompetences[] | undefined = competences?.length
+    ? Array.from(competences.reduce((groupes, competence) => {
+        const cle = competence.categorie.trim();
+        const groupe = groupes.get(cle) ?? { nom: cle, icone: iconeCategorie(cle), competences: [] };
+        groupe.competences.push(competence.nom);
+        groupes.set(cle, groupe);
+        return groupes;
+      }, new Map<string, CategorieCompetences>()).values())
+    : competences ? [] : undefined;
+  const categoriesAffichees = categoriesActives ?? (langue === "en" ? categoriesEn : categories);
   return (
     <section
       id="competences"
@@ -53,12 +93,12 @@ export function Competences() {
           id="competences-titre"
           className="mb-8 text-titre-2 md:text-titre-2-md text-texte-principal animate-fondu-vers-haut"
         >
-          Compétences
+          {langue === "en" ? "Skills" : "Compétences"}
         </h2>
 
         {/* Grille : 1 colonne mobile, 2 colonnes à partir de la tablette */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {categories.map((categorie) => {
+          {categoriesAffichees.map((categorie) => {
             const Icone = categorie.icone;
             return (
               <div
@@ -96,4 +136,12 @@ export function Competences() {
       </Conteneur>
     </section>
   );
+}
+
+function iconeCategorie(categorie: string): LucideIcon {
+  const nom = categorie.toLocaleLowerCase("fr");
+  if (nom.includes("design") || nom.includes("graph")) return Palette;
+  if (nom.includes("projet") || nom.includes("project") || nom.includes("scrum")) return KanbanSquare;
+  if (nom.includes("langue") || nom.includes("language")) return Languages;
+  return Share2;
 }

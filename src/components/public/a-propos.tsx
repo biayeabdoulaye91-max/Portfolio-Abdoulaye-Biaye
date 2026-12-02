@@ -1,9 +1,11 @@
 import { Conteneur } from "@/components/ui/conteneur";
+import type { ProfilPublie } from "@/lib/contenus-publics";
+import type { Langue } from "@/lib/localisation";
 
 // Section À propos (REGLES_DESIGN.md §3, §4 et §7)
 // Mobile : une seule colonne
 // Ordinateur : deux colonnes, Présentation et Parcours à gauche, Centres d'intérêt à droite
-export function APropos() {
+export function APropos({ profil, langue = "fr" }: { profil?: ProfilPublie | null; langue?: Langue }) {
   return (
     <section
       id="a-propos"
@@ -16,7 +18,7 @@ export function APropos() {
           id="a-propos-titre"
           className="mb-8 text-titre-2 md:text-titre-2-md text-texte-principal animate-fondu-vers-haut"
         >
-          À propos
+          {langue === "en" ? "About" : "À propos"}
         </h2>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
@@ -25,38 +27,61 @@ export function APropos() {
             {/* Bloc Présentation */}
             <div>
               <h3 className="mb-4 text-titre-3 md:text-titre-3-md text-texte-principal">
-                Présentation
+                {langue === "en" ? "Introduction" : "Présentation"}
               </h3>
               <p className="max-w-[65ch] text-corps md:text-corps-md text-texte-secondaire">
+                {profil ? (profil.presentation ?? "") : langue === "en" ? (
+                  <>
+                    I&apos;m Abdoulaye Biaye, a community manager and digital
+                    project manager based in Dakar. I hold a specialist
+                    certificate in Digital Referent from Orange Digital Center,
+                    and combine Scrum project management, graphic design and
+                    UI/UX.
+                  </>
+                ) : (
+                  <>
                 Je suis Abdoulaye Biaye, community manager et chef de projet
                 digital à Dakar. Titulaire d&apos;un certificat de spécialisation
                 en Référent Digital (Orange Digital Center), j&apos;associe
                 gestion de projet en méthode Scrum, design graphique et UI/UX.
+                  </>
+                )}
               </p>
             </div>
 
             {/* Bloc Parcours */}
-            <div>
+            {!profil && <div>
               <h3 className="mb-4 text-titre-3 md:text-titre-3-md text-texte-principal">
-                Parcours
+                {langue === "en" ? "Background" : "Parcours"}
               </h3>
               <p className="max-w-[65ch] text-corps md:text-corps-md text-texte-secondaire">
+                {langue === "en" ? (
+                  <>
+                    I designed the Tok Tok logo for Orange Digital Center. I
+                    also led the Welcome project (Sonatel Academy) using Scrum
+                    with a team of five: an app, Dakar Connect, and a
+                    responsive website, presented to a jury.
+                  </>
+                ) : (
+                  <>
                 J&apos;ai conçu le logo Tok Tok pour Orange Digital Center.
                 J&apos;ai aussi piloté en Scrum le projet « Welcome » (Sonatel
                 Academy) avec une équipe de 5 : une application, Dakar Connect,
                 et un site web responsive, présentés devant un jury.
+                  </>
+                )}
               </p>
-            </div>
+            </div>}
           </div>
 
           {/* Colonne droite : Centres d'intérêt */}
-          <div className="animate-fondu-vers-haut">
+          {!profil && <div className="animate-fondu-vers-haut">
             <h3 className="mb-4 text-titre-3 md:text-titre-3-md text-texte-principal">
-              Centres d&apos;intérêt
+              {langue === "en" ? "Interests" : "Centres d'intérêt"}
             </h3>
             {/* Pastilles : même style que les technologies des cartes de projet */}
             <ul className="flex flex-wrap gap-3">
-              {["Création de contenu", "Design", "Photographie"].map((interet) => (
+              {(langue === "en" ? ["Content creation", "Design", "Photography"] : ["Création de contenu", "Design", "Photographie"]).map((interet) => (
                 <li
                   key={interet}
                   className="rounded-pilule bg-secondaire px-4 py-2 text-corps text-texte-principal"
@@ -65,7 +90,7 @@ export function APropos() {
                 </li>
               ))}
             </ul>
-          </div>
+          </div>}
         </div>
       </Conteneur>
     </section>

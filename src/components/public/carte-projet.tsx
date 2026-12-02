@@ -1,5 +1,6 @@
 import { ExternalLink, Github } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { Langue } from "@/lib/localisation";
 
 type CarteProjetProps = {
   titre: string;
@@ -7,9 +8,12 @@ type CarteProjetProps = {
   technologies: string[];
   lienDemo?: string;
   lienCode?: string;
+  lienEtude?: string;
   imageSrc?: string;
   imageAlt: string;
+  imageFit?: "cover" | "contain";
   className?: string;
+  langue?: Langue;
 };
 
 // Carte de projet (REGLES_DESIGN.md §5) : fond blanc, bords arrondis 16px, ombre légère
@@ -21,9 +25,12 @@ export function CarteProjet({
   technologies,
   lienDemo,
   lienCode,
+  lienEtude,
   imageSrc,
   imageAlt,
+  imageFit = "cover",
   className,
+  langue = "fr",
 }: CarteProjetProps) {
   return (
     <article
@@ -39,13 +46,13 @@ export function CarteProjet({
           <img
             src={imageSrc}
             alt={imageAlt}
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
           />
         ) : (
           // Emplacement provisoire (temporaire) — remplacé par la vraie capture plus tard
           <div className="flex h-full w-full items-center justify-center">
             <span className="text-petit text-texte-secondaire">
-              Capture du projet (à venir)
+              {langue === "en" ? "Project image coming soon" : "Capture du projet (à venir)"}
             </span>
           </div>
         )}
@@ -78,23 +85,33 @@ export function CarteProjet({
         )}
 
         {/* Liens démo et code */}
-        {(lienDemo || lienCode) && (
+        {(lienDemo || lienCode || lienEtude) && (
           <div className="mt-auto flex gap-4 pt-2">
+            {lienEtude && (
+              <a
+                href={lienEtude}
+                className="inline-flex items-center gap-2 text-petit text-accent transition-colors duration-200 hover:text-accent-survol"
+              >
+                {langue === "en" ? "View project" : "Découvrir le projet"}
+              </a>
+            )}
             {lienDemo && (
               <a
                 href={lienDemo}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-petit text-accent transition-colors duration-200 hover:text-accent-survol"
-                aria-label={`Voir la démo de ${titre}`}
+                aria-label={langue === "en" ? `View the ${titre} demo` : `Voir la démo de ${titre}`}
               >
                 <ExternalLink size={16} />
-                Démo
+                {langue === "en" ? "Demo" : "Démo"}
               </a>
             )}
             {lienCode && (
               <a
                 href={lienCode}
                 className="inline-flex items-center gap-2 text-petit text-accent transition-colors duration-200 hover:text-accent-survol"
-                aria-label={`Voir le code de ${titre}`}
+                aria-label={langue === "en" ? `View the ${titre} source code` : `Voir le code de ${titre}`}
               >
                 <Github size={16} />
                 Code

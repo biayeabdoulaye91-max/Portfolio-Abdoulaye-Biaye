@@ -1,59 +1,77 @@
-import { Conteneur } from "@/components/ui/conteneur";
+﻿import { Conteneur } from "@/components/ui/conteneur";
 import { CarteProjet } from "@/components/public/carte-projet";
-import {
-  trouverImageProjet,
-  type MediaPortfolio,
-  type ProjetPortfolio,
-} from "@/lib/supabase/portfolio";
+import type { ImagesPortfolio } from "@/lib/medias-publics";
+import type { ProjetPublie } from "@/lib/contenus-publics";
+import type { Langue } from "@/lib/localisation";
 
-// Contenu de secours en attendant que les projets soient publiés dans Supabase.
-type ProjetAvecImage = ProjetPortfolio & { imageSrc?: string };
-
-const projetsDeSecours: ProjetAvecImage[] = [
+// Projets (temporaire — branchés sur la base plus tard)
+const projetsParDefaut: Array<{
+  slug: string;
+  titre: string;
+  description: string;
+  technologies: string[];
+  lienDemo?: string;
+  lienEtude?: string;
+}> = [
   {
-    slug: "welcome-joj-dakar-2026",
-    imageSrc: "/images/projets/dakar-connect.jpg",
+    slug: "welcome",
     titre: "Welcome – JOJ Dakar 2026",
-    description_courte:
-      "Dakar Connect : une application qui aide les visiteurs des JOJ Dakar 2026 à se repérer vite.",
+    description:
+      "Dakar Connect : une application mobile et un bracelet intelligent pour accompagner les participants aux JOJ Dakar 2026.",
     technologies: ["Scrum", "Branding", "UI/UX", "Site responsive"],
-    url_demo: null,
-    url_code: null,
-    ordre: 1,
+    lienDemo: "https://dakar-connect-joj2026app.lovable.app",
+    lienEtude: "/projets/welcome",
   },
   {
-    slug: "ina-store-ui-design-challenge",
-    imageSrc: "/images/projets/ina-store.jpg",
+    slug: "ina-store",
     titre: "INA Store – UI Design Challenge",
-    description_courte:
-      "Maquettes d'un site e-commerce de mode, en versions ordinateur et mobile.",
+    description:
+      "Maquette desktop d'un site e-commerce de mode. Version mobile à venir.",
     technologies: ["Figma", "UI Design", "E-commerce"],
-    url_demo: null,
-    url_code: null,
-    ordre: 2,
+    lienEtude: "/projets/ina-store",
   },
   {
     slug: "trouve-ton-activite",
-    imageSrc: "/images/projets/trouve-ton-activite.jpg",
     titre: "Trouve ton activité",
-    description_courte:
-      "Plateforme de loisirs à Dakar : arborescence du site et maquettes sur Balsamiq.",
-    technologies: ["Balsamiq", "UX Design"],
-    url_demo: null,
-    url_code: null,
-    ordre: 3,
+    description:
+      "Yengu, application de loisirs : maquette UI et prototype réalisés sur Figma.",
+    technologies: ["Figma", "UI/UX", "Prototypage"],
+    lienEtude: "/projets/trouve-ton-activite",
   },
 ];
 
-type ProjetsProps = {
-  projets?: ProjetPortfolio[];
-  medias?: MediaPortfolio[];
-};
+const projetsParDefautEn: typeof projetsParDefaut = [
+  {
+    slug: "welcome",
+    titre: "Welcome – Dakar 2026 YOG",
+    description:
+      "Dakar Connect: a mobile app and smart wristband to support participants at the Dakar 2026 Youth Olympic Games.",
+    technologies: ["Scrum", "Branding", "UI/UX", "Responsive website"],
+    lienDemo: "https://dakar-connect-joj2026app.lovable.app",
+    lienEtude: "/en/projects/welcome",
+  },
+  {
+    slug: "ina-store",
+    titre: "INA Store – UI Design Challenge",
+    description:
+      "Desktop mockup of a fashion e-commerce website. Mobile version coming soon.",
+    technologies: ["Figma", "UI Design", "E-commerce"],
+    lienEtude: "/en/projects/ina-store",
+  },
+  {
+    slug: "trouve-ton-activite",
+    titre: "Find an activity",
+    description:
+      "Yengu, a leisure app: UI mockup and prototype created in Figma.",
+    technologies: ["Figma", "UI/UX", "Prototyping"],
+    lienEtude: "/en/projects/trouve-ton-activite",
+  },
+];
 
-export function Projets({ projets = [], medias = [] }: ProjetsProps) {
-  const projetsAffiches: ProjetAvecImage[] =
-    projets.length > 0 ? projets : projetsDeSecours;
-
+// Section Projets (REGLES_DESIGN.md §4 et §7)
+// Mobile : une carte par ligne — Tablette : deux cartes — Ordinateur : trois cartes
+export function Projets({ images = {}, projets, langue = "fr" }: { images?: ImagesPortfolio; projets?: ProjetPublie[]; langue?: Langue }) {
+  const donnees = projets === undefined ? (langue === "en" ? projetsParDefautEn : projetsParDefaut) : projets;
   return (
     <section
       id="projets"
@@ -61,33 +79,72 @@ export function Projets({ projets = [], medias = [] }: ProjetsProps) {
       aria-labelledby="projets-titre"
     >
       <Conteneur>
+        {/* Titre de section */}
         <h2
           id="projets-titre"
           className="mb-8 text-titre-2 md:text-titre-2-md text-texte-principal animate-fondu-vers-haut"
         >
-          Projets
+          {langue === "en" ? "Projects" : "Projets"}
         </h2>
 
+        {/* Grille responsive : 1 / 2 / 3 colonnes (REGLES_DESIGN.md §4) */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projetsAffiches.map((projet) => {
-            const media = medias.find(
-              (element) =>
-                trouverImageProjet([element], projet.slug) !== null,
-            );
+          {donnees.map((projet) => {
+            const estWelcome = projet.slug === "welcome";
+            const estInaStore = projet.slug === "ina-store";
+            const estYengu = projet.slug === "trouve-ton-activite";
+            const emplacement = estWelcome
+              ? "welcome"
+              : estInaStore
+                ? "ina-store"
+                : estYengu ? "trouve-ton-activite" : undefined;
+            const imagePubliee = images.projets?.[projet.slug] ?? (emplacement ? images[emplacement] : undefined);
+            const lienEtude = "id" in projet
+              ? estWelcome ? (langue === "en" ? "/en/projects/welcome" : "/projets/welcome")
+                : estInaStore ? (langue === "en" ? "/en/projects/ina-store" : "/projets/ina-store")
+                  : estYengu ? (langue === "en" ? "/en/projects/trouve-ton-activite" : "/projets/trouve-ton-activite")
+                    : undefined
+              : projet.lienEtude;
 
             return (
               <CarteProjet
-                key={projet.slug}
+                key={"id" in projet ? projet.id : projet.slug}
                 titre={projet.titre}
-                description={projet.description_courte ?? ""}
-                technologies={projet.technologies ?? []}
-                lienDemo={projet.url_demo ?? undefined}
-                lienCode={projet.url_code ?? undefined}
-                imageSrc={trouverImageProjet(medias, projet.slug) ?? projet.imageSrc}
-                imageAlt={
-                  media?.texte_alternatif ??
-                  `Capture d'écran du projet ${projet.titre}`
+                description={"description_courte" in projet ? projet.description_courte : projet.description}
+                technologies={projet.technologies}
+                lienDemo={"url_demo" in projet ? projet.url_demo ?? undefined : projet.lienDemo}
+                lienCode={"url_code" in projet ? projet.url_code ?? undefined : undefined}
+                lienEtude={lienEtude}
+                imageSrc={
+                  imagePubliee?.src ??
+                  (estWelcome
+                    ? "/images/projects/welcome/icon-preview-android.png"
+                    : estInaStore
+                      ? "/images/projects/ina-store/desktop-cover.webp"
+                      : estYengu
+                        ? "/images/projects/trouve-ton-activite/apercu-yengu.webp"
+                        : undefined)
                 }
+                imageAlt={
+                  imagePubliee?.alt ??
+                  (langue === "en"
+                    ? estWelcome
+                      ? "Dakar Connect official logo, with a green, yellow and red symbol above its name"
+                      : estInaStore
+                        ? "Desktop mockup of the INA Store homepage"
+                        : estYengu
+                          ? "Yengu prototype screens: home, search and booking"
+                          : `Project screenshot for ${projet.titre} (coming soon)`
+                    : estWelcome
+                    ? "Logo officiel Dakar Connect, symbole vert, jaune et rouge au-dessus du nom"
+                    : estInaStore
+                      ? "Maquette desktop de la page d’accueil INA Store"
+                      : estYengu
+                        ? "Écrans du prototype Yengu : accueil, recherche et réservation"
+                        : `Capture d'écran du projet ${projet.titre} (à venir)`)
+                }
+                imageFit={estWelcome && !imagePubliee ? "contain" : "cover"}
+                langue={langue}
               />
             );
           })}
