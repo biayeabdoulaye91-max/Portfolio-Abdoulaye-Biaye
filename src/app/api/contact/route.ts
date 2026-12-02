@@ -1,164 +1,127 @@
 import { createHmac } from "node:crypto";
-import { NextResponse } from "next/server";
+import { isIP } from "node:net";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-const LIMITE_PAR_FENETRE = 5;
-const DUREE_FENETRE_MS = 15 * 60 * 1000;
-const TAILLE_MAX_CORPS = 8 * 1024;
+const MAX_NAME_LENGTH = 120;
+const MAX_EMAIL_LENGTH = 254;
+const MAX_MESSAGE_LENGTH = 5000;
 
-function reponseErreur(status: number, message: string) {
-  return NextResponse.json({ error: message }, { status });
+function reponseJson(status: number, body: Record<string, string>) {
+  return Response.json(body, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
 }
 
-function estObjetJson(valeur: unknown): valeur is Record<string, unknown> {
-  return typeof valeur === "object" && valeur !== null && !Array.isArray(valeur);
+function obtenirIpFiable(request: Request): string | null {
+  const enteteVercel = request.headers.get("x-forwarded-for")?.trim();
+
+  // En local, tous les envois partagent une seule limite de développement.
+  if (process.env.NODE_ENV !== "production" && !enteteVercel) {
+    return "127.0.0.1";
+  }
+
+  // Le déploiement doit passer directement par Vercel, qui remplace cet en-tête.
+  // Une liste d'adresses indique une autre chaîne de proxy et est refusée.
+  if (!enteteVercel || enteteVercel.includes(",") || isIP(enteteVercel) === 0) {
+    return null;
+  }
+
+  return enteteVercel;
+}
+
+function empreintesIp(ip: string, secrets: string[]): string[] {
+  return [...new Set(secrets.map((secret) => createHmac("sha256", secret).update(ip).digest("hex")))];
 }
 
 export async function POST(request: Request) {
-  const typeContenu = request.headers.get("content-type") ?? "";
-  if (!typeContenu.toLowerCase().includes("application/json")) {
-    return reponseErreur(415, "Format de requête non pris en charge.");
-  }
+  const taille = Number(request.headers.get("content-length") ?? 0);
+  if (taille > 24_000) return reponseJson(413, { error: "Message trop volumineux." });
 
-  const tailleCorps = Number(request.headers.get("content-length") ?? 0);
-  if (tailleCorps > TAILLE_MAX_CORPS) {
-    return reponseErreur(413, "Requête trop volumineuse.");
-  }
-
-  let corps: string;
+  let corps: unknown;
   try {
-    const lecteur = request.body?.getReader();
-    if (!lecteur) {
-      return reponseErreur(400, "Requête invalide.");
-    }
-
-    const morceaux: Uint8Array[] = [];
-    let tailleTotale = 0;
-    while (true) {
-      const { done, value } = await lecteur.read();
-      if (done) break;
-      tailleTotale += value.byteLength;
-      if (tailleTotale > TAILLE_MAX_CORPS) {
-        await lecteur.cancel();
-        return reponseErreur(413, "Requête trop volumineuse.");
-      }
-      morceaux.push(value);
-    }
-
-    const corpsBytes = new Uint8Array(tailleTotale);
-    let position = 0;
-    for (const morceau of morceaux) {
-      corpsBytes.set(morceau, position);
-      position += morceau.byteLength;
-    }
-    corps = new TextDecoder().decode(corpsBytes);
+    corps = await request.json();
   } catch {
-    return reponseErreur(400, "Requête invalide.");
+    return reponseJson(400, { error: "Le formulaire est invalide." });
   }
 
-  let donnees: unknown;
-  try {
-    donnees = JSON.parse(corps);
-  } catch {
-    return reponseErreur(400, "Requête invalide.");
+  if (!corps || typeof corps !== "object") {
+    return reponseJson(400, { error: "Le formulaire est invalide." });
   }
 
-  if (!estObjetJson(donnees)) {
-    return reponseErreur(400, "Requête invalide.");
+  const donnees = corps as Record<string, unknown>;
+  // Les robots qui remplissent le champ piège reçoivent une réponse neutre, sans stockage.
+  if (typeof donnees.site === "string" && donnees.site.trim()) {
+    return new Response(null, { status: 202, headers: { "Cache-Control": "no-store" } });
   }
 
-  // Les robots qui remplissent le champ piège reçoivent un succès sans écrire en base.
-  if (typeof donnees.siteWeb === "string" && donnees.siteWeb.trim()) {
-    return NextResponse.json({ ok: true }, { status: 202 });
-  }
-
-  const nom = typeof donnees.nom === "string" ? donnees.nom.trim() : "";
+  const nom = typeof donnees.name === "string" ? donnees.name.trim() : "";
   const email = typeof donnees.email === "string" ? donnees.email.trim() : "";
   const message = typeof donnees.message === "string" ? donnees.message.trim() : "";
 
   if (
     nom.length < 1 ||
-    nom.length > 100 ||
-    email.length > 254 ||
+    nom.length > MAX_NAME_LENGTH ||
+    email.length < 3 ||
+    email.length > MAX_EMAIL_LENGTH ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     message.length < 10 ||
-    message.length > 5000
+    message.length > MAX_MESSAGE_LENGTH
   ) {
-    return reponseErreur(400, "Vérifiez les informations saisies.");
+    return reponseJson(400, { error: "Vérifiez les champs du formulaire." });
   }
 
-  const origine = request.headers.get("origin");
-  if (origine) {
-    try {
-      if (new URL(origine).host !== request.headers.get("host")) {
-        return reponseErreur(403, "Origine non autorisée.");
-      }
-    } catch {
-      return reponseErreur(403, "Origine non autorisée.");
-    }
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const cleServeur = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const secretHmacActuel = process.env.CONTACT_RATE_LIMIT_HMAC_SECRET;
+  const secretHmacPrecedent = process.env.CONTACT_RATE_LIMIT_HMAC_PREVIOUS_SECRET;
+  const secretsHmac = [secretHmacActuel, secretHmacPrecedent].filter(
+    (secret): secret is string => Boolean(secret?.trim()),
+  );
+
+  if (!supabaseUrl || !cleServeur || !secretHmacActuel?.trim()) {
+    return reponseJson(503, { error: "Le formulaire est momentanément indisponible." });
   }
 
-  const urlSupabase = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
-  const cleSecrete = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!urlSupabase || !cleSecrete) {
-    return reponseErreur(503, "Service temporairement indisponible.");
-  }
+  const ip = obtenirIpFiable(request);
+  if (!ip) return reponseJson(503, { error: "Le formulaire est momentanément indisponible." });
 
-  const adresseIp =
-    request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip")?.trim();
-
-  if (!adresseIp) {
-    return reponseErreur(503, "Service temporairement indisponible.");
-  }
-
-  const empreinteIp = createHmac("sha256", cleSecrete).update(adresseIp).digest("hex");
-  const debutFenetre = new Date(
-    Math.floor(Date.now() / DUREE_FENETRE_MS) * DUREE_FENETRE_MS,
-  ).toISOString();
-
-  // Les clés secrètes sb_secret_* sont des clés API, pas des JWT :
-  // elles doivent être envoyées dans apikey, sans en-tête Authorization Bearer.
-  const entetesSupabase = {
-    apikey: cleSecrete,
+  const headersSupabase: Record<string, string> = {
+    apikey: cleServeur,
     "Content-Type": "application/json",
   };
+  // Une nouvelle clé sb_secret_ ne doit pas être envoyée comme Bearer JWT.
+  // L'ancienne clé service_role est un JWT et exige cet en-tête.
+  if (!cleServeur.startsWith("sb_secret_")) {
+    headersSupabase.Authorization = `Bearer ${cleServeur}`;
+  }
 
   try {
-    const limite = await fetch(`${urlSupabase}/rest/v1/rpc/limiter_envoi_contact`, {
+    const limite = await fetch(`${supabaseUrl}/rest/v1/rpc/autoriser_envoi_contact`, {
       method: "POST",
-      headers: entetesSupabase,
-      body: JSON.stringify({
-        p_empreinte_ip: empreinteIp,
-        p_debut_fenetre: debutFenetre,
-        p_limite: LIMITE_PAR_FENETRE,
-      }),
+      headers: headersSupabase,
+      body: JSON.stringify({ p_empreintes: empreintesIp(ip, secretsHmac) }),
       cache: "no-store",
     });
 
-    if (!limite.ok) {
-      return reponseErreur(503, "Service temporairement indisponible.");
-    }
-
+    if (!limite.ok) return reponseJson(503, { error: "Le formulaire est momentanément indisponible." });
     if ((await limite.json()) !== true) {
-      return reponseErreur(429, "Trop de tentatives. Réessayez dans quelques minutes.");
+      return reponseJson(429, { error: "Trop de messages ont été envoyés depuis cette connexion." });
     }
 
-    const insertion = await fetch(`${urlSupabase}/rest/v1/contact_messages`, {
+    const enregistrement = await fetch(`${supabaseUrl}/rest/v1/contact_messages`, {
       method: "POST",
-      headers: { ...entetesSupabase, Prefer: "return=minimal" },
+      headers: { ...headersSupabase, Prefer: "return=minimal" },
       body: JSON.stringify({ name: nom, email, message }),
       cache: "no-store",
     });
 
-    if (!insertion.ok) {
-      return reponseErreur(502, "Impossible d’enregistrer le message.");
-    }
-
-    return NextResponse.json({ ok: true }, { status: 201 });
+    if (!enregistrement.ok) return reponseJson(503, { error: "Le formulaire est momentanément indisponible." });
+    return new Response(null, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch {
-    return reponseErreur(503, "Service temporairement indisponible.");
+    // Ne journalise ni le message, ni l'adresse e-mail, ni l'IP.
+    return reponseJson(503, { error: "Le formulaire est momentanément indisponible." });
   }
 }

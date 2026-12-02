@@ -8,9 +8,6 @@ node_modules/
 out/
 build/
 next-env.d.ts
-.supabase/
-coverage/
-.vercel/
 
 # production
 dist/
@@ -23,6 +20,7 @@ dist/
 .env.production.local
 
 # fichiers temporaires
+work/
 *.tsbuildinfo
 next-env.d.ts
 vite.config.js.timestamp-*.mjs

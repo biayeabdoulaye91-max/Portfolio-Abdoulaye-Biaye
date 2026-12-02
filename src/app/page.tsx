@@ -6,28 +6,46 @@ import { Competences } from "@/components/public/competences";
 import { Projets } from "@/components/public/projets";
 import { Experiences } from "@/components/public/experiences";
 import { Contact } from "@/components/public/contact";
-import { getPortfolioData } from "@/lib/supabase/portfolio";
+import { chargerImagesPubliees } from "@/lib/medias-publics";
+import { chargerContenusPublies } from "@/lib/contenus-publics";
+import type { Metadata } from "next";
 
-// Le contenu portfolio est lu côté serveur afin de garder la clé Supabase privée.
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const contenus = await chargerContenusPublies();
+  if (!contenus.contenuAdminActif) return {};
+  const { seo } = contenus;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
+  const image = seo?.image_og_chemin && url
+    ? `${url}/storage/v1/object/public/portfolio-public/${seo.image_og_chemin.split("/").map(encodeURIComponent).join("/")}`
+    : undefined;
+  return {
+    ...(seo?.titre ? { title: seo.titre } : {}),
+    ...(seo?.description ? { description: seo.description } : {}),
+    ...(image ? { openGraph: { images: [image] } } : {}),
+  };
+}
 
 export default async function Page() {
-  const portfolio = await getPortfolioData();
+  const [images, contenus] = await Promise.all([chargerImagesPubliees(), chargerContenusPublies()]);
+  const modeAdminActif = contenus.contenuAdminActif;
+  const profil = modeAdminActif ? contenus.profil : null;
 
   return (
     <>
       <BarreNavigation />
 
       <main className="min-h-screen pt-16">
-        <Hero profil={portfolio.profil} medias={portfolio.medias} />
-        <APropos />
-        <Competences />
-        <Projets projets={portfolio.projets} medias={portfolio.medias} />
-        <Experiences />
-        <Contact />
+        <Hero photo={images.profil} profil={profil} />
+        <APropos profil={profil} />
+        <Competences competences={modeAdminActif ? contenus.competences : undefined} />
+        <Projets images={images} projets={modeAdminActif ? contenus.projets : undefined} />
+        <Experiences experiences={modeAdminActif ? contenus.experiences : undefined} />
+        <Contact profil={profil} liensSociaux={profil ? contenus.liensSociaux : undefined} />
       </main>
 
-      <PiedPage />
+      <PiedPage liensSociauxPublies={modeAdminActif ? contenus.liensSociaux : null} />
     </>
   );
 }
