@@ -7,9 +7,12 @@ import {
 } from "@/lib/supabase/portfolio";
 
 // Contenu de secours en attendant que les projets soient publiés dans Supabase.
-const projetsDeSecours: ProjetPortfolio[] = [
+type ProjetAvecImage = ProjetPortfolio & { imageSrc?: string };
+
+const projetsDeSecours: ProjetAvecImage[] = [
   {
     slug: "welcome-joj-dakar-2026",
+    imageSrc: "/images/projets/dakar-connect.jpg",
     titre: "Welcome – JOJ Dakar 2026",
     description_courte:
       "Dakar Connect : une application qui aide les visiteurs des JOJ Dakar 2026 à se repérer vite.",
@@ -20,6 +23,7 @@ const projetsDeSecours: ProjetPortfolio[] = [
   },
   {
     slug: "ina-store-ui-design-challenge",
+    imageSrc: "/images/projets/ina-store.jpg",
     titre: "INA Store – UI Design Challenge",
     description_courte:
       "Maquettes d'un site e-commerce de mode, en versions ordinateur et mobile.",
@@ -30,6 +34,7 @@ const projetsDeSecours: ProjetPortfolio[] = [
   },
   {
     slug: "trouve-ton-activite",
+    imageSrc: "/images/projets/trouve-ton-activite.jpg",
     titre: "Trouve ton activité",
     description_courte:
       "Plateforme de loisirs à Dakar : arborescence du site et maquettes sur Balsamiq.",
@@ -77,7 +82,7 @@ export function Projets({ projets = [], medias = [] }: ProjetsProps) {
                 technologies={projet.technologies ?? []}
                 lienDemo={projet.url_demo ?? undefined}
                 lienCode={projet.url_code ?? undefined}
-                imageSrc={trouverImageProjet(medias, projet.slug) ?? undefined}
+                imageSrc={trouverImageProjet(medias, projet.slug) ?? projet.imageSrc}
                 imageAlt={
                   media?.texte_alternatif ??
                   `Capture d'écran du projet ${projet.titre}`
