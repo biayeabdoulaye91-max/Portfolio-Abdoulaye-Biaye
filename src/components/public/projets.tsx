@@ -51,7 +51,8 @@ type ProjetsProps = {
 };
 
 export function Projets({ projets = [], medias = [] }: ProjetsProps) {
-  const projetsAffiches = projets.length > 0 ? projets : projetsDeSecours;
+  const projetsAffiches: ProjetAvecImage[] =
+    projets.length > 0 ? projets : projetsDeSecours;
 
   return (
     <section
