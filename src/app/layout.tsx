@@ -12,7 +12,32 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: "Abdoulaye Biaye – Portfolio",
-  description: "Portfolio personnel d'Abdoulaye Biaye.",
+  description:
+    "Portfolio d'Abdoulaye Biaye, community manager et chef de projet digital à Dakar. Découvrez ses projets en gestion de projet, design et réseaux sociaux.",
+  ...(process.env.NEXT_PUBLIC_SITE_URL
+    ? {
+        metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL),
+        alternates: { canonical: "/" },
+      }
+    : {}),
+  openGraph: {
+    title: "Abdoulaye Biaye – Portfolio",
+    description:
+      "Community manager et chef de projet digital à Dakar. Découvrez mes projets en gestion de projet, design et réseaux sociaux.",
+    type: "website",
+    locale: "fr_SN",
+    siteName: "Abdoulaye Biaye – Portfolio",
+    ...(process.env.NEXT_PUBLIC_SITE_URL
+      ? { url: new URL(process.env.NEXT_PUBLIC_SITE_URL).toString() }
+      : {}),
+  },
+  twitter: {
+    card: "summary",
+    title: "Abdoulaye Biaye – Portfolio",
+    description:
+      "Community manager et chef de projet digital à Dakar. Découvrez mes projets en gestion de projet, design et réseaux sociaux.",
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({

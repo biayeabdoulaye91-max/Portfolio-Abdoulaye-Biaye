@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Mail, MessageCircle, Instagram, Linkedin, Send, AlertCircle, type LucideIcon } from "lucide-react";
 import { Conteneur } from "@/components/ui/conteneur";
 import { Bouton } from "@/components/ui/bouton";
@@ -35,6 +35,9 @@ export function Contact() {
   const [message, setMessage] = useState("");
   const [erreurs, setErreurs] = useState<{ nom?: string; email?: string; message?: string }>({});
   const [envoye, setEnvoye] = useState(false);
+  const [envoi, setEnvoi] = useState(false);
+  const [erreurEnvoi, setErreurEnvoi] = useState("");
+  const [siteWeb, setSiteWeb] = useState("");
 
   // Validation côté formulaire : les trois champs sont obligatoires,
   // e-mail valide, message d'au moins 10 caractères
@@ -60,8 +63,9 @@ export function Contact() {
     return nouvellesErreurs;
   }
 
-  function gererEnvoi(event: React.FormEvent<HTMLFormElement>) {
+  async function gererEnvoi(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setErreurEnvoi("");
     const nouvellesErreurs = valider();
     setErreurs(nouvellesErreurs);
 
@@ -69,8 +73,32 @@ export function Contact() {
       return;
     }
 
-    // TEMPORAIRE : à brancher sur Supabase (table messages) avec protection contre le spam
-    setEnvoye(true);
+    setEnvoi(true);
+
+    try {
+      const reponse = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nom, email: emailForm, message, siteWeb }),
+      });
+
+      if (!reponse.ok) {
+        if (reponse.status === 429) {
+          setErreurEnvoi("Trop de tentatives. Réessayez dans quelques minutes.");
+        } else if (reponse.status === 400) {
+          setErreurEnvoi("Vérifiez les informations saisies, puis réessayez.");
+        } else {
+          setErreurEnvoi("Votre message n’a pas pu être envoyé. Réessayez plus tard.");
+        }
+        return;
+      }
+
+      setEnvoye(true);
+    } catch {
+      setErreurEnvoi("Votre message n’a pas pu être envoyé. Vérifiez votre connexion et réessayez.");
+    } finally {
+      setEnvoi(false);
+    }
   }
 
   // Lien de coordonnées avec icône décorative
@@ -173,6 +201,19 @@ export function Contact() {
               </p>
             ) : (
               <form onSubmit={gererEnvoi} noValidate className="flex flex-col gap-6">
+                {/* Champ piège invisible pour écarter les robots simples. */}
+                <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+                  <label htmlFor="contact-site-web">Ne pas remplir ce champ</label>
+                  <input
+                    id="contact-site-web"
+                    name="siteWeb"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={siteWeb}
+                    onChange={(e) => setSiteWeb(e.target.value)}
+                  />
+                </div>
                 {/* Champ Nom */}
                 <div className="flex flex-col gap-2">
                   <label htmlFor="contact-nom" className="text-corps text-texte-principal">
@@ -184,6 +225,7 @@ export function Contact() {
                     type="text"
                     value={nom}
                     onChange={(e) => setNom(e.target.value)}
+                    disabled={envoi}
                     aria-invalid={Boolean(erreurs.nom)}
                     aria-describedby={erreurs.nom ? "erreur-nom" : undefined}
                     className={styleChamp}
@@ -202,6 +244,7 @@ export function Contact() {
                     type="email"
                     value={emailForm}
                     onChange={(e) => setEmailForm(e.target.value)}
+                    disabled={envoi}
                     aria-invalid={Boolean(erreurs.email)}
                     aria-describedby={erreurs.email ? "erreur-email" : undefined}
                     className={styleChamp}
@@ -220,6 +263,7 @@ export function Contact() {
                     rows={5}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
+                    disabled={envoi}
                     aria-invalid={Boolean(erreurs.message)}
                     aria-describedby={erreurs.message ? "erreur-message" : undefined}
                     className={`${styleChamp} h-auto min-h-32 py-3`}
@@ -231,9 +275,15 @@ export function Contact() {
 
                 {/* Bouton d'envoi */}
                 <div>
-                  <Bouton variante="principal" type="submit">
+                  {erreurEnvoi && (
+                    <p className="mb-4 flex items-center gap-2 text-petit text-erreur" role="alert">
+                      <AlertCircle size={16} aria-hidden="true" />
+                      {erreurEnvoi}
+                    </p>
+                  )}
+                  <Bouton variante="principal" type="submit" disabled={envoi}>
                     <Send size={18} aria-hidden="true" />
-                    Envoyer
+                    {envoi ? "Envoi en cours…" : "Envoyer"}
                   </Bouton>
                 </div>
               </form>
