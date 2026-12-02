@@ -144,10 +144,10 @@ export async function POST(request: Request) {
       return reponseErreur(429, "Trop de tentatives. Réessayez dans quelques minutes.");
     }
 
-    const insertion = await fetch(`${urlSupabase}/rest/v1/messages`, {
+    const insertion = await fetch(`${urlSupabase}/rest/v1/contact_messages`, {
       method: "POST",
       headers: { ...entetesSupabase, Prefer: "return=minimal" },
-      body: JSON.stringify({ nom, email, message }),
+      body: JSON.stringify({ name: nom, email, message }),
       cache: "no-store",
     });
 
