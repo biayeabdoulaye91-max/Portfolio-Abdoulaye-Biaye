@@ -47,7 +47,7 @@ export default async function EnglishPage() {
     <>
       <BarreNavigation langue="en" />
       <main className="min-h-screen pt-16">
-        <Hero photo={images.profil} profil={profil} langue="en" />
+        <Hero photo={images.profil} profil={profil} statutProfessionnel={contenus.profil?.statut_professionnel} langue="en" />
         <APropos profil={profil} langue="en" />
         <Competences competences={modeAdminActif ? anglais.competences : undefined} langue="en" />
         <Projets images={images} projets={modeAdminActif ? anglais.projets : undefined} langue="en" />
