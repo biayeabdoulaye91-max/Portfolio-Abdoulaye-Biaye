@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { chargerThemeInitial } from "@/lib/apparence-publique";
+import { chargerNumeroWhatsAppPublie } from "@/lib/whatsapp-server";
+import { WhatsAppFlottant } from "@/components/public/whatsapp-flottant";
 
 // Police unique : DM Sans (REGLES_DESIGN.md §3)
 const dmSans = localFont({
@@ -21,13 +23,20 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const themeInitial = await chargerThemeInitial();
+  const [themeInitial, numeroWhatsApp] = await Promise.all([
+    chargerThemeInitial(),
+    chargerNumeroWhatsAppPublie(),
+  ]);
+
   return (
-    <html lang="fr" className={`${dmSans.variable}${themeInitial === "sombre" ? " dark" : ""}`} suppressHydrationWarning>
+    <html lang="fr" className={dmSans.variable + (themeInitial === "sombre" ? " dark" : "")} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("portfolio-theme");if(t==="sombre")document.documentElement.classList.add("dark");else if(t==="clair")document.documentElement.classList.remove("dark")}catch(_){}})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: '(function(){try{var t=localStorage.getItem("portfolio-theme");if(t==="sombre")document.documentElement.classList.add("dark");else if(t==="clair")document.documentElement.classList.remove("dark")}catch(_){}})();' }} />
       </head>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}
+        <WhatsAppFlottant numero={numeroWhatsApp} />
+      </body>
     </html>
   );
 }
