@@ -64,16 +64,14 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
             <h1
               id="hero-titre"
               data-hero-name
-              className="text-titre-1 md:text-titre-1-md text-texte-principal"
+              className="text-5xl leading-[1.05] text-texte-principal sm:text-7xl lg:text-[94px]"
             >
               {profil?.nom ?? "Abdoulaye Biaye"}
             </h1>
 
             {/* Accroche */}
             <p className="text-corps md:text-corps-md text-texte-secondaire">
-              {profil?.accroche ?? (langue === "en"
-                ? "I bring project management, design and social media together to support your brand."
-                : "Je transforme vos idées en expériences digitales.")}
+              {profil?.accroche ?? (langue === "en" ? "I bring project management, design and social media together to support your brand." : <>Je suis <strong>Abdoulaye Biaye</strong>, Référent Digital, j&apos;accompagne les entreprises dans le développement de leur présence en ligne : stratégie sur les réseaux sociaux, gestion de projet Scrum, conception de sites web, design UX/UI et identité de marque. Je conçois des solutions digitales claires et utiles, de l&apos;idée jusqu&apos;à la réalisation. Découvrez mes réalisations ci-dessous.</>)}
             </p>
 
             {/* Boutons d'action */}
