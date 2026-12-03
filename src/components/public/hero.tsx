@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
+import { gsap } from "gsap"; import { Briefcase, GraduationCap, Laptop, Search } from "lucide-react";
 import { Conteneur } from "@/components/ui/conteneur";
 import { Bouton } from "@/components/ui/bouton";
 import type { ImagePortfolio } from "@/lib/medias-publics";
@@ -22,7 +22,7 @@ function libelleDisponibilite(statut: string | null | undefined, langue: Langue)
 // Mobile : une colonne, photo au-dessus du texte
 // Ordinateur : deux colonnes, texte à gauche, photo à droite
 export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { photo?: ImagePortfolio; profil?: ProfilPublie | null; statutProfessionnel?: ProfilPublie["statut_professionnel"]; langue?: Langue }) {
-  const badge = libelleDisponibilite(statutProfessionnel ?? profil?.statut_professionnel, langue);
+  const statut = statutProfessionnel ?? profil?.statut_professionnel; const badge = libelleDisponibilite(statut, langue); const IconeBadge = statut === "en_poste" ? Briefcase : statut === "en_stage" ? GraduationCap : statut === "freelance" ? Laptop : statut === "disponible" ? Search : null;
   const introRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -58,7 +58,7 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
             <p data-hero-title className="text-petit font-medium text-accent">
               {profil?.titre ?? (langue === "en" ? "Community Manager & Digital Project Manager" : "Référent digital")}
             </p>
-            {badge && <p className="w-fit rounded-pilule border border-gris-clair bg-secondaire px-4 py-2 text-petit font-medium text-accent" role="status">{badge}</p>}
+            {badge && IconeBadge && <p className="inline-flex w-fit items-center gap-2 rounded-pilule border border-gris-clair bg-secondaire px-4 py-2 text-petit font-medium text-accent" role="status"><IconeBadge aria-hidden="true" size={16} strokeWidth={2} />{badge}</p>}
 
             {/* Titre principal (h1) */}
             <h1
