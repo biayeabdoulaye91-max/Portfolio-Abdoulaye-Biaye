@@ -21,8 +21,8 @@ function libelleDisponibilite(statut: string | null | undefined, langue: Langue)
 }
 // Mobile : une colonne, photo au-dessus du texte
 // Ordinateur : deux colonnes, texte à gauche, photo à droite
-export function Hero({ photo, profil, langue = "fr" }: { photo?: ImagePortfolio; profil?: ProfilPublie | null; langue?: Langue }) {
-  const badge = libelleDisponibilite(profil?.statut_professionnel, langue);
+export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { photo?: ImagePortfolio; profil?: ProfilPublie | null; statutProfessionnel?: ProfilPublie["statut_professionnel"]; langue?: Langue }) {
+  const badge = libelleDisponibilite(statutProfessionnel ?? profil?.statut_professionnel, langue);
   const introRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -58,8 +58,6 @@ export function Hero({ photo, profil, langue = "fr" }: { photo?: ImagePortfolio;
             <p data-hero-title className="text-petit font-medium text-accent">
               {profil?.titre ?? (langue === "en" ? "Community Manager & Digital Project Manager" : "Référent digital")}
             </p>
-            {badge && <p className="w-fit rounded-pilule border border-gris-clair bg-secondaire px-4 py-2 text-petit font-medium text-accent" role="status">{badge}</p>}
-
             {badge && <p className="w-fit rounded-pilule border border-gris-clair bg-secondaire px-4 py-2 text-petit font-medium text-accent" role="status">{badge}</p>}
 
             {/* Titre principal (h1) */}
