@@ -40,10 +40,7 @@ export function APropos({ profil, langue = "fr" }: { profil?: ProfilPublie | nul
                   </>
                 ) : (
                   <>
-                Je suis Abdoulaye Biaye, community manager et chef de projet
-                digital à Dakar. Titulaire d&apos;un certificat de spécialisation
-                en Référent Digital (Orange Digital Center), j&apos;associe
-                gestion de projet en méthode Scrum, design graphique et UI/UX.
+                Je suis <strong>Abdoulaye Biaye</strong>, Référent Digital, j&apos;accompagne les entreprises dans le développement de leur présence en ligne : stratégie sur les réseaux sociaux, gestion de projet Scrum, conception de sites web, design UX/UI et identité de marque. Je conçois des solutions digitales claires et utiles, de l&apos;idée jusqu&apos;à la réalisation. Découvrez mes réalisations ci-dessous.
                   </>
                 )}
               </p>
