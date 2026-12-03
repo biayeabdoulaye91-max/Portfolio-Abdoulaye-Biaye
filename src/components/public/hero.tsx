@@ -71,7 +71,7 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
 
             {/* Accroche */}
             <p className="text-corps md:text-corps-md text-texte-secondaire">
-              {profil?.accroche ?? (langue === "en" ? "I bring project management, design and social media together to support your brand." : <>Je suis <strong>Abdoulaye Biaye</strong>, Référent Digital, j&apos;accompagne les entreprises dans le développement de leur présence en ligne : stratégie sur les réseaux sociaux, gestion de projet Scrum, conception de sites web, design UX/UI et identité de marque. Je conçois des solutions digitales claires et utiles, de l&apos;idée jusqu&apos;à la réalisation. Découvrez mes réalisations ci-dessous.</>)}
+              {profil?.accroche ?? (langue === "en" ? "I bring project management, design and social media together to support your brand." : "Je transforme vos idées en expériences digitales.")}
             </p>
 
             {/* Boutons d'action */}
