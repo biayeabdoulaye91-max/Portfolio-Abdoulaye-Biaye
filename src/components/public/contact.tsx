@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, MessageCircle, Instagram, Linkedin, Github, Share2, Send, AlertCircle, CheckCircle2, type LucideIcon } from "lucide-react";
+import { Mail, Instagram, Linkedin, Github, Share2, Send, AlertCircle, CheckCircle2, type LucideIcon } from "lucide-react";
 import { Conteneur } from "@/components/ui/conteneur";
 import { Bouton } from "@/components/ui/bouton";
 import type { LienSocialPublie, ProfilPublie } from "@/lib/contenus-publics";
 import type { Langue } from "@/lib/localisation";
 
 const email = "abdoulaye.biaye.ref@gmail.com";
-const whatsappNumero = "+221 71 144 41 18";
 const instagramLien = "https://www.instagram.com/abdoulaye_biaye07";
 const linkedinLien = "https://www.linkedin.com/in/abdoulaye-biaye-98a898348/";
 
@@ -58,9 +57,7 @@ function LienCoordonnees({
 
 export function Contact({ profil, liensSociaux, langue = "fr" }: { profil?: ProfilPublie | null; liensSociaux?: LienSocialPublie[]; langue?: Langue }) {
   const emailAffiche = profil ? profil.email ?? "" : email;
-  const whatsappAffiche = profil ? profil.whatsapp ?? "" : whatsappNumero;
-  const whatsappHref = whatsappAffiche ? `https://wa.me/${whatsappAffiche.replace(/\D/g, "")}` : "";
-  const reseaux = profil ? (liensSociaux ?? []) : [
+  const reseaux = profil ? (liensSociaux ?? []).filter((lien) => !lien.plateforme.toLocaleLowerCase().includes("whatsapp")) : [
     { id: "instagram", plateforme: "Instagram", libelle: "@abdoulaye_biaye07", url: instagramLien },
     { id: "linkedin", plateforme: "LinkedIn", libelle: "Abdoulaye Biaye", url: linkedinLien },
   ];
@@ -196,10 +193,9 @@ export function Contact({ profil, liensSociaux, langue = "fr" }: { profil?: Prof
           <div className="flex flex-col gap-4 animate-fondu-vers-haut">
             <h3 className="mb-1 text-titre-3 text-texte-principal">{texte.contact}</h3>
             {emailAffiche && <LienCoordonnees icone={Mail} label={texte.email} valeur={emailAffiche} href={`mailto:${emailAffiche}`} />}
-            {whatsappAffiche && <LienCoordonnees icone={MessageCircle} label="WhatsApp" valeur={whatsappAffiche} href={whatsappHref} externe />}
             {reseaux.map((lien) => {
               const plateforme = lien.plateforme.toLocaleLowerCase(langue === "en" ? "en" : "fr");
-              const Icone = plateforme.includes("instagram") ? Instagram : plateforme.includes("linkedin") ? Linkedin : plateforme.includes("github") ? Github : plateforme.includes("whatsapp") ? MessageCircle : Share2;
+              const Icone = plateforme.includes("instagram") ? Instagram : plateforme.includes("linkedin") ? Linkedin : plateforme.includes("github") ? Github : Share2;
               return <LienCoordonnees key={lien.id} icone={Icone} label={lien.plateforme} valeur={lien.libelle} href={lien.url} externe />;
             })}
           </div>
