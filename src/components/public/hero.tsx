@@ -26,7 +26,7 @@ export function Hero({ photo, profil, langue = "fr" }: { photo?: ImagePortfolio;
           {/* Colonne texte (à gauche sur ordinateur, en bas sur mobile) */}
           <div className="order-2 flex max-w-[65ch] flex-col gap-6 animate-fondu-vers-haut lg:order-1 lg:flex-1">
             <p className="text-petit font-medium text-accent">
-              {profil?.titre ?? (langue === "en" ? "Community Manager & Digital Project Manager" : "Community Manager & Chef de projet digital")}
+              {profil?.titre ?? (langue === "en" ? "Community Manager & Digital Project Manager" : "Référent digital")}
             </p>
             {badge && <p className="w-fit rounded-pilule border border-gris-clair bg-secondaire px-4 py-2 text-petit font-medium text-accent" role="status">{badge}</p>}
 
@@ -44,7 +44,7 @@ export function Hero({ photo, profil, langue = "fr" }: { photo?: ImagePortfolio;
             <p className="text-corps md:text-corps-md text-texte-secondaire">
               {profil?.accroche ?? (langue === "en"
                 ? "I bring project management, design and social media together to support your brand."
-                : "Je mets la gestion de projet, le design et les réseaux sociaux au service de votre marque.")}
+                : <>Je transforme vos idées en <em>expériences digitales.</em></>)}
             </p>
 
             {/* Boutons d'action */}
