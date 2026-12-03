@@ -54,7 +54,7 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
       <Conteneur>
         <div ref={introRef} className="flex flex-col items-center gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
           {/* Colonne texte (à gauche sur ordinateur, en bas sur mobile) */}
-          <div className="order-2 flex max-w-[65ch] flex-col gap-6 lg:order-1 lg:flex-1">
+          <div className="order-2 flex w-full flex-col gap-6 lg:order-1 lg:max-w-none lg:flex-[2]">
             <p data-hero-title className="text-petit font-medium text-accent">
               {profil?.titre ?? (langue === "en" ? "Community Manager & Digital Project Manager" : "Référent digital")}
             </p>
@@ -64,7 +64,7 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
             <h1
               id="hero-titre"
               data-hero-name
-              className="text-5xl leading-[1.05] text-texte-principal sm:text-7xl lg:text-[94px]"
+              className="text-5xl leading-[1.05] text-texte-principal sm:text-7xl md:text-[clamp(72px,9.4vw,94px)] lg:text-7xl xl:text-[94px]"
             >
               {profil?.nom ?? "Abdoulaye Biaye"}
             </h1>
