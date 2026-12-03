@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
 import { Conteneur } from "@/components/ui/conteneur";
 import { Bouton } from "@/components/ui/bouton";
 import type { ImagePortfolio } from "@/lib/medias-publics";
@@ -19,13 +23,39 @@ function libelleDisponibilite(statut: string | null | undefined, langue: Langue)
 // Ordinateur : deux colonnes, texte à gauche, photo à droite
 export function Hero({ photo, profil, langue = "fr" }: { photo?: ImagePortfolio; profil?: ProfilPublie | null; langue?: Langue }) {
   const badge = libelleDisponibilite(profil?.statut_professionnel, langue);
+  const introRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const racine = introRef.current;
+    if (!racine || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const elements = [
+      racine.querySelector("[data-hero-photo]"),
+      racine.querySelector("[data-hero-name]"),
+      racine.querySelector("[data-hero-title]"),
+      ...racine.querySelectorAll("[data-hero-stat]"),
+    ].filter((element): element is Element => element !== null);
+
+    const contexte = gsap.context(() => {
+      gsap.from(elements, {
+        autoAlpha: 0,
+        y: 18,
+        duration: 0.3,
+        stagger: 0.12,
+        ease: "power2.out",
+      });
+    }, racine);
+
+    return () => contexte.revert();
+  }, []);
+
   return (
     <section className="py-16 md:py-24" aria-labelledby="hero-titre">
       <Conteneur>
-        <div className="flex flex-col items-center gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+        <div ref={introRef} className="flex flex-col items-center gap-12 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
           {/* Colonne texte (à gauche sur ordinateur, en bas sur mobile) */}
-          <div className="order-2 flex max-w-[65ch] flex-col gap-6 animate-fondu-vers-haut lg:order-1 lg:flex-1">
-            <p className="text-petit font-medium text-accent">
+          <div className="order-2 flex max-w-[65ch] flex-col gap-6 lg:order-1 lg:flex-1">
+            <p data-hero-title className="text-petit font-medium text-accent">
               {profil?.titre ?? (langue === "en" ? "Community Manager & Digital Project Manager" : "Référent digital")}
             </p>
             {badge && <p className="w-fit rounded-pilule border border-gris-clair bg-secondaire px-4 py-2 text-petit font-medium text-accent" role="status">{badge}</p>}
@@ -35,6 +65,7 @@ export function Hero({ photo, profil, langue = "fr" }: { photo?: ImagePortfolio;
             {/* Titre principal (h1) */}
             <h1
               id="hero-titre"
+              data-hero-name
               className="text-titre-1 md:text-titre-1-md text-texte-principal"
             >
               {profil?.nom ?? "Abdoulaye Biaye"}
@@ -60,7 +91,7 @@ export function Hero({ photo, profil, langue = "fr" }: { photo?: ImagePortfolio;
           </div>
 
           {/* Colonne photo (à droite sur ordinateur, au-dessus sur mobile) */}
-          <div className="order-1 lg:order-2 lg:flex-1">
+          <div data-hero-photo className="order-1 lg:order-2 lg:flex-1">
             {/* Emplacement provisoire (temporaire) — la vraie photo viendra depuis l'admin */}
             {photo ? (
               // eslint-disable-next-line @next/next/no-img-element
