@@ -46,10 +46,18 @@ html.dark .bg-secondaire {
   background-color: #0B0F14;
 }
 
+html.dark .bg-secondaire\/60 {
+  background-color: #1B2632;
+}
+
 html.dark .text-texte-principal,
 html.dark .text-texte-secondaire,
 html.dark .text-principale {
   color: #F3F4F6;
+}
+
+html.dark .bg-secondaire\/60.text-texte-secondaire {
+  color: #E5E7EB;
 }
 
 html.dark .text-accent {
