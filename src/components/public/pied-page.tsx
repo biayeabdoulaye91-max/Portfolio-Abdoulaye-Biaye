@@ -72,7 +72,7 @@ export function PiedPage({ liens, liensSociaux, langue = "fr", liensSociauxPubli
               className="inline-flex w-fit rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               aria-label={langue === "en" ? "Abdoulaye Biaye homepage" : "Accueil — Abdoulaye Biaye"}
             >
-              <Logo langue={langue} />
+              <Logo langue={langue} inverse />
             </a>
             <p className="text-petit text-texte-sur-sombre">
               Abdoulaye Biaye – Portfolio
