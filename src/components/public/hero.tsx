@@ -44,7 +44,7 @@ export function Hero({ photo, profil, langue = "fr" }: { photo?: ImagePortfolio;
             <p className="text-corps md:text-corps-md text-texte-secondaire">
               {profil?.accroche ?? (langue === "en"
                 ? "I bring project management, design and social media together to support your brand."
-                : <>Je transforme vos idées en <em>expériences digitales.</em></>)}
+                : "Je transforme vos idées en expériences digitales.")}
             </p>
 
             {/* Boutons d'action */}
