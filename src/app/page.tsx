@@ -38,7 +38,7 @@ export default async function Page() {
       <BarreNavigation />
 
       <main className="min-h-screen pt-16">
-        <Hero photo={images.profil} profil={profil} />
+        <Hero photo={images.profil} profil={profil} statutProfessionnel={contenus.profil?.statut_professionnel} />
         <APropos profil={profil} />
         <Competences competences={modeAdminActif ? contenus.competences : undefined} />
         <Projets images={images} projets={modeAdminActif ? contenus.projets : undefined} />
