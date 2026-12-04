@@ -30,13 +30,11 @@ type LienSocial = {
 
 // Liens sociaux provisoires (temporaire)
 const liensSociauxParDefaut: LienSocial[] = [
-  { label: "GitHub", href: "#", icone: Github },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/abdoulaye-biaye-98a898348/", icone: Linkedin },
   { label: "Email", href: "#", icone: Mail },
 ];
 
 const liensSociauxParDefautEn: LienSocial[] = [
-  { label: "GitHub", href: "#", icone: Github },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/abdoulaye-biaye-98a898348/", icone: Linkedin },
   { label: "Email", href: "#", icone: Mail },
 ];
@@ -60,6 +58,9 @@ export function PiedPage({ liens, liensSociaux, langue = "fr", liensSociauxPubli
         href: lien.url,
         icone: iconForPlatform(lien.plateforme),
       }));
+  const sociauxSansGithub = sociauxAffiches.filter(
+    (social) => !/github/i.test(`${social.label} ${social.href}`),
+  );
 
   return (
     <footer className="bg-principale text-texte-sur-sombre">
@@ -97,7 +98,7 @@ export function PiedPage({ liens, liensSociaux, langue = "fr", liensSociauxPubli
 
           {/* Réseaux sociaux */}
           <div className="flex gap-4">
-            {sociauxAffiches.map((social) => {
+            {sociauxSansGithub.map((social) => {
               const Icone = social.icone;
               return (
                 <a
