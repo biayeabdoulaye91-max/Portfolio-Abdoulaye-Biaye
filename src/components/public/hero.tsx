@@ -156,10 +156,6 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
                 "radial-gradient(ellipse at 54% 62%, rgb(66 169 245 / 24%) 0%, rgb(66 169 245 / 8%) 38%, rgb(66 169 245 / 0%) 72%)",
             }}
           />
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-[13%] aspect-square w-[72%] -translate-x-1/2 rounded-full border border-accent/30 lg:left-[56%] lg:top-[9%] lg:w-[80%]"
-          />
         </div>
 
         {/* Dégradés vers le fond du site, selon le thème actif. */}
