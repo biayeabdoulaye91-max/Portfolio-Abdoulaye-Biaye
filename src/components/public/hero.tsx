@@ -46,8 +46,7 @@ function iconeDisponibilite(statut: string | null | undefined) {
   return statut ? icones[statut as keyof typeof icones] : undefined;
 }
 
-// Mobile : photo en pleine largeur au-dessus du texte.
-// Ordinateur : photo pleine hauteur à droite, texte à gauche.
+// Le portrait détouré laisse apparaître le halo sans masquer le fond du site.
 export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { photo?: ImagePortfolio; profil?: ProfilPublie | null; statutProfessionnel?: ProfilPublie["statut_professionnel"]; langue?: Langue }) {
   const statut = statutProfessionnel ?? profil?.statut_professionnel;
   const badge = libelleDisponibilite(statut, langue);
@@ -84,25 +83,25 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
   return (
     <section
       ref={heroRef}
-      className="relative isolate overflow-hidden lg:min-h-[680px]"
+      className="relative isolate overflow-hidden bg-fond-clair dark:bg-fond-sombre lg:min-h-[680px]"
       aria-labelledby="hero-titre"
     >
       <div
         data-hero-photo
-        className="relative h-[60vh] min-h-[360px] max-h-[640px] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:max-h-none lg:w-1/2"
+        className="relative ml-auto h-[50vh] min-h-[360px] max-h-[520px] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:max-h-none lg:w-[56%] xl:w-[54%]"
       >
         {photo ? (
           <Image
             src={photo.src}
-            loader={optimisationDisponible ? chargerImageHero : undefined}
-            unoptimized={!optimisationDisponible}
-            alt="Portrait d'Abdoulaye Biaye, Référent Digital"
+            loader={photo.src.includes("/storage/v1/object/public/") && optimisationDisponible ? chargerImageHero : undefined}
+            unoptimized={photo.src.includes("/storage/v1/object/public/") && !optimisationDisponible}
+            alt={photo.alt}
             fill
             priority
             quality={65}
             sizes="(max-width: 1023px) 100vw, 50vw"
-            className="object-cover object-top"
-            onError={() => setOptimisationDisponible(false)}
+            className="object-contain object-bottom lg:object-right-bottom"
+            onError={photo.src.includes("/storage/v1/object/public/") ? () => setOptimisationDisponible(false) : undefined}
           />
         ) : (
           <div
@@ -116,27 +115,15 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
           </div>
         )}
 
-        {/* Halo et cercles décoratifs statiques dans la palette du site. */}
+        {/* Halo lumineux dans le bleu déjà présent dans la palette du site. */}
         <div data-hero-decor className="pointer-events-none absolute inset-0">
           <div
             aria-hidden="true"
             className="absolute inset-0"
             style={{
               backgroundImage:
-                "radial-gradient(ellipse at 52% 58%, rgb(66 169 245 / 18%) 0%, rgb(66 169 245 / 0%) 55%)",
+                "radial-gradient(ellipse at 54% 62%, rgb(66 169 245 / 24%) 0%, rgb(66 169 245 / 8%) 38%, rgb(66 169 245 / 0%) 72%)",
             }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-[18%] aspect-square w-[72%] -translate-x-1/2 rounded-full border border-[#42A9F5]/20"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-[18%] aspect-square w-[88%] -translate-x-1/2 rounded-full border border-[#42A9F5]/20"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute left-1/2 top-[18%] aspect-square w-[104%] -translate-x-1/2 rounded-full border border-[#42A9F5]/20"
           />
         </div>
 
@@ -152,7 +139,7 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
       </div>
 
       <Conteneur className="relative z-10 lg:grid lg:min-h-[680px] lg:grid-cols-2 lg:items-center">
-        <div className="flex w-full flex-col gap-6 py-16 md:py-24 lg:py-24 lg:pr-8">
+        <div className="flex w-full flex-col gap-6 py-12 md:py-16 lg:py-24 lg:pr-8">
           <p data-hero-title className="text-petit font-medium text-accent">
             {profil?.titre ?? (langue === "en" ? "Community Manager & Digital Project Manager" : "Référent digital")}
           </p>
@@ -160,7 +147,7 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
 
           <h1
             id="hero-titre"
-            className="text-5xl leading-[1.05] text-texte-principal sm:text-7xl md:text-[clamp(72px,9.4vw,94px)] lg:text-7xl xl:text-[94px]"
+            className="text-[40px] leading-[1.1] text-texte-principal sm:text-5xl md:text-[56px] lg:leading-[1.08]"
           >
             {profil?.nom ?? "Abdoulaye Biaye"}
           </h1>
