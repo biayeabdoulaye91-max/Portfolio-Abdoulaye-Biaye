@@ -147,7 +147,7 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
 
           <h1
             id="hero-titre"
-            className="text-[40px] leading-[1.1] text-texte-principal sm:text-5xl md:text-[56px] lg:leading-[1.08]"
+            className="text-[40px] font-bold leading-[1.2] text-texte-principal sm:text-5xl md:text-[56px] lg:leading-[1.2]"
           >
             {profil?.nom ?? "Abdoulaye Biaye"}
           </h1>
