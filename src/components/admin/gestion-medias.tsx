@@ -150,6 +150,7 @@ export function GestionMedias() {
           </div>
           <div className="flex flex-wrap gap-3">
           <Link href="/admin/statistiques" className="inline-flex h-12 items-center gap-2 rounded-champ border-2 border-principale px-5 font-medium transition-colors duration-200 hover:bg-secondaire focus-visible:outline-2 focus-visible:outline-accent"><BarChart3 size={18} aria-hidden="true" />Statistiques des visites</Link>
+          <Link href="/admin/messages" className="inline-flex h-12 items-center gap-2 rounded-champ border-2 border-principale px-5 font-medium transition-colors duration-200 hover:bg-secondaire focus-visible:outline-2 focus-visible:outline-accent">Messages</Link>
           <Link href="/admin/ressources" className="inline-flex h-12 items-center rounded-champ border-2 border-principale px-5 font-medium transition-colors duration-200 hover:bg-secondaire">Ressources & certifications</Link>
           <Link href="/admin/contenu" className="inline-flex h-12 items-center rounded-champ border-2 border-principale px-5 font-medium transition-colors duration-200 hover:bg-secondaire">Gérer le contenu</Link>
           <button type="button" onClick={deconnecter} className="inline-flex h-12 items-center gap-2 rounded-champ border-2 border-principale px-5 font-medium transition-colors duration-200 hover:bg-secondaire focus-visible:outline-2 focus-visible:outline-accent">
