@@ -3,12 +3,17 @@
 import Image, { type ImageLoaderProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { Briefcase, GraduationCap, Laptop, Search } from "lucide-react";
+import { Briefcase, GraduationCap, Laptop, Search, Sparkles } from "lucide-react";
 import { Conteneur } from "@/components/ui/conteneur";
 import { Bouton } from "@/components/ui/bouton";
 import type { ImagePortfolio } from "@/lib/medias-publics";
 import type { ProfilPublie } from "@/lib/contenus-publics";
 import type { Langue } from "@/lib/localisation";
+
+const competencesHero = {
+  fr: ["Design graphique", "Montage vidéo", "Community Management & Marketing digital", "Gestion de projet agile", "Bureautique"],
+  en: ["Graphic design", "Video editing", "Community Management & Digital Marketing", "Agile project management", "Office software"],
+} as const;
 
 // Demande une version WebP optimisée à la médiathèque Supabase.
 function chargerImageHero({ src, width, quality }: ImageLoaderProps) {
@@ -51,8 +56,20 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
   const statut = statutProfessionnel ?? profil?.statut_professionnel;
   const badge = libelleDisponibilite(statut, langue);
   const IconeBadge = iconeDisponibilite(statut);
+  const listeCompetences = langue === "en" ? competencesHero.en : competencesHero.fr;
   const heroRef = useRef<HTMLElement>(null);
   const [optimisationDisponible, setOptimisationDisponible] = useState(true);
+  const [competenceActive, setCompetenceActive] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const intervalle = window.setInterval(() => {
+      setCompetenceActive((index) => (index + 1) % competencesHero[langue].length);
+    }, 3600);
+
+    return () => window.clearInterval(intervalle);
+  }, [langue]);
 
   useEffect(() => {
     const racine = heroRef.current;
@@ -115,6 +132,20 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
           </div>
         )}
 
+        <div
+          role="group"
+          aria-label={`${langue === "en" ? "My skills" : "Mes compétences"} : ${listeCompetences.join(", ")}`}
+          className="absolute bottom-[7%] left-[5%] z-20 flex max-w-[86%] items-center gap-3 rounded-pilule border border-accent/70 bg-fond-clair/90 px-4 py-3 text-texte-principal shadow-sm backdrop-blur dark:bg-fond-sombre/90 lg:bottom-auto lg:left-auto lg:right-[2%] lg:top-[28%] lg:max-w-[43%]"
+        >
+          <Sparkles size={18} className="shrink-0 text-accent" aria-hidden="true" />
+          <div className="min-w-0">
+            <p className="text-petit text-texte-secondaire">{langue === "en" ? "My skills" : "Mes compétences"}</p>
+            <p aria-hidden="true" className="text-corps font-medium leading-tight">
+              <span key={competenceActive} className="block animate-fondu-vers-haut">{listeCompetences[competenceActive]}</span>
+            </p>
+          </div>
+        </div>
+
         {/* Halo lumineux dans le bleu déjà présent dans la palette du site. */}
         <div data-hero-decor className="pointer-events-none absolute inset-0">
           <div
@@ -124,6 +155,10 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
               backgroundImage:
                 "radial-gradient(ellipse at 54% 62%, rgb(66 169 245 / 24%) 0%, rgb(66 169 245 / 8%) 38%, rgb(66 169 245 / 0%) 72%)",
             }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-[13%] aspect-square w-[72%] -translate-x-1/2 rounded-full border border-accent/30 lg:left-[56%] lg:top-[9%] lg:w-[80%]"
           />
         </div>
 
@@ -140,6 +175,9 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
 
       <Conteneur className="relative z-10 lg:grid lg:min-h-[680px] lg:grid-cols-2 lg:items-center">
         <div className="flex w-full flex-col gap-6 py-12 md:py-16 lg:py-24 lg:pr-8">
+          <p className="-rotate-2 text-[40px] font-bold leading-[1.2] text-texte-principal sm:text-5xl md:text-[56px]">
+            {langue === "en" ? "Hello" : "Bonjour"}
+          </p>
           <p data-hero-title className="text-petit font-medium text-accent">
             {profil?.titre ?? (langue === "en" ? "Community Manager & Digital Project Manager" : "Référent digital")}
           </p>
