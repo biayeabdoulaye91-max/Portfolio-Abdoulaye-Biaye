@@ -4,6 +4,7 @@ import "./globals.css";
 import { chargerThemeInitial } from "@/lib/apparence-publique";
 import { chargerNumeroWhatsAppPublie } from "@/lib/whatsapp-server";
 import { WhatsAppFlottant } from "@/components/public/whatsapp-flottant";
+import { TraceurVisites } from "@/components/public/traceur-visites";
 
 // Police unique : DM Sans (REGLES_DESIGN.md §3)
 const dmSans = localFont({
@@ -34,6 +35,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: '(function(){try{var t=localStorage.getItem("portfolio-theme");if(t==="sombre")document.documentElement.classList.add("dark");else if(t==="clair")document.documentElement.classList.remove("dark")}catch(_){}})();' }} />
       </head>
       <body className="font-sans antialiased">
+        <TraceurVisites />
         {children}
         <WhatsAppFlottant numero={numeroWhatsApp} />
       </body>
