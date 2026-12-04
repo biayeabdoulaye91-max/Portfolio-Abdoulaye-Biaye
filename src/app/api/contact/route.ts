@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
-const MAX_MESSAGE_LENGTH = 5000;
+const MAX_MESSAGE_LENGTH = 5000; const DELAI_MAXIMUM_SUPABASE_MS = 8000;
 
 function reponseJson(status: number, body: Record<string, string>) {
   return Response.json(body, {
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
     const limite = await fetch(`${supabaseUrl}/rest/v1/rpc/autoriser_envoi_contact`, {
       method: "POST",
       headers: headersSupabase,
-      body: JSON.stringify({ p_empreintes: empreintesIp(ip, secretsHmac) }),
+      body: JSON.stringify({ p_empreintes: empreintesIp(ip, secretsHmac) }), signal: AbortSignal.timeout(DELAI_MAXIMUM_SUPABASE_MS),
       cache: "no-store",
     });
 
@@ -114,7 +114,7 @@ export async function POST(request: Request) {
     const enregistrement = await fetch(`${supabaseUrl}/rest/v1/contact_messages`, {
       method: "POST",
       headers: { ...headersSupabase, Prefer: "return=minimal" },
-      body: JSON.stringify({ name: nom, email, message }),
+      body: JSON.stringify({ name: nom, email, message }), signal: AbortSignal.timeout(DELAI_MAXIMUM_SUPABASE_MS),
       cache: "no-store",
     });
 
