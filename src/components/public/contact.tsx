@@ -149,10 +149,10 @@ export function Contact({ profil, liensSociaux, langue = "fr" }: { profil?: Prof
       return;
     }
 
-    setEnvoiEnCours(true);
+    setEnvoiEnCours(true); const controleur = new AbortController(); const delaiMaximum = window.setTimeout(() => controleur.abort(), 20000);
     try {
       const reponse = await fetch("/api/contact", {
-        method: "POST",
+        method: "POST", signal: controleur.signal,
         headers: {
           "Content-Type": "application/json",
         },
@@ -171,7 +171,7 @@ export function Contact({ profil, liensSociaux, langue = "fr" }: { profil?: Prof
       setEnvoye(true);
     } catch {
       setErreurEnvoi(texte.echec);
-    } finally {
+    } finally { window.clearTimeout(delaiMaximum);
       setEnvoiEnCours(false);
     }
   }
