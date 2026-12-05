@@ -5,7 +5,6 @@ import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { Conteneur } from "@/components/ui/conteneur";
 import { Logo } from "@/components/public/logo";
 import { SelecteurLangue } from "@/components/public/selecteur-langue";
-import { chargerImagesPubliees } from "@/lib/medias-publics";
 
 const demoUrl = "https://dakar-connect-joj2026app.lovable.app";
 
@@ -33,9 +32,6 @@ const colors = [
 ];
 
 export default async function WelcomeCaseStudyPageEn() {
-  const images = await chargerImagesPubliees();
-  const cover = images.projets?.welcome ?? images.welcome;
-
   return (
     <main className="min-h-screen bg-fond-clair pb-20">
       <header className="border-b border-gris-clair bg-fond-clair">
@@ -93,15 +89,14 @@ export default async function WelcomeCaseStudyPageEn() {
               <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
-          <div className="flex min-h-64 items-center justify-center overflow-hidden rounded-carte bg-black md:min-h-[360px]">
+          <div className="aspect-video w-full overflow-hidden rounded-carte bg-white">
             <Image
-              src={cover?.src ?? "/images/projects/welcome/icon-preview-android.png"}
-              alt={cover?.alt ?? "Dakar Connect official logo: a green, yellow and red human symbol above the name"}
-              width={512}
-              height={512}
-              unoptimized={Boolean(cover)}
+              src="/images/projects/welcome/dakar-connect-cover.jpg"
+              alt="Dakar Connect logo, enlarged to fill the project card without a circle"
+              width={1600}
+              height={900}
               priority
-              className={`h-auto w-full ${cover ? "max-h-[360px] max-w-full object-cover" : "max-w-[400px]"}`}
+              className="h-full w-full object-cover"
             />
           </div>
         </Conteneur>
@@ -172,6 +167,34 @@ export default async function WelcomeCaseStudyPageEn() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section aria-labelledby="charter-title" className="space-y-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 id="charter-title" className="text-titre-2 md:text-titre-2-md">
+                Dakar Connect brand guidelines
+              </h2>
+              <p className="mt-2 text-corps text-texte-secondaire">
+                View the complete brand guidelines for the Welcome project.
+              </p>
+            </div>
+            <a
+              href="/documents/charte-graphique-dakar-connect.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-pilule bg-accent px-6 font-medium text-white hover:bg-accent-survol"
+            >
+              Open the guidelines
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          </div>
+          <iframe
+            title="Complete Dakar Connect brand guidelines"
+            src="/documents/charte-graphique-dakar-connect.pdf#view=FitH"
+            className="h-[70vh] min-h-[480px] w-full rounded-carte border border-gris-moyen bg-white"
+            loading="lazy"
+          />
         </section>
 
         <section className="rounded-carte bg-secondaire p-6 md:flex md:items-center md:justify-between md:gap-8 md:p-10">

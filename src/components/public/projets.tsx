@@ -116,34 +116,34 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
                 lienCode={"url_code" in projet ? projet.url_code ?? undefined : undefined}
                 lienEtude={lienEtude}
                 imageSrc={
-                  imagePubliee?.src ??
-                  (estWelcome
-                    ? "/images/projects/welcome/icon-preview-android.png"
-                    : estInaStore
+                  estWelcome
+                    ? "/images/projects/welcome/dakar-connect-cover.jpg"
+                    : imagePubliee?.src ??
+                      (estInaStore
                       ? "/images/projects/ina-store/desktop-cover.webp"
                       : estYengu
                         ? "/images/projects/trouve-ton-activite/apercu-yengu.webp"
                         : undefined)
                 }
                 imageAlt={
-                  imagePubliee?.alt ??
-                  (langue === "en"
-                    ? estWelcome
-                      ? "Dakar Connect official logo, with a green, yellow and red symbol above its name"
-                      : estInaStore
-                        ? "Desktop mockup of the INA Store homepage"
-                        : estYengu
-                          ? "Yengu prototype screens: home, search and booking"
-                          : `Project screenshot for ${projet.titre} (coming soon)`
-                    : estWelcome
-                    ? "Logo officiel Dakar Connect, symbole vert, jaune et rouge au-dessus du nom"
-                    : estInaStore
-                      ? "Maquette desktop de la page d’accueil INA Store"
-                      : estYengu
-                        ? "Écrans du prototype Yengu : accueil, recherche et réservation"
-                        : `Capture d'écran du projet ${projet.titre} (à venir)`)
+                  estWelcome
+                    ? langue === "en"
+                      ? "Dakar Connect logo, enlarged to fill the project card without a circle"
+                      : "Logo Dakar Connect agrandi dans le cadre du projet, sans cercle"
+                    : imagePubliee?.alt ??
+                      (langue === "en"
+                        ? estInaStore
+                          ? "Desktop mockup of the INA Store homepage"
+                          : estYengu
+                            ? "Yengu prototype screens: home, search and booking"
+                            : `Project screenshot for ${projet.titre} (coming soon)`
+                        : estInaStore
+                          ? "Maquette desktop de la page d’accueil INA Store"
+                          : estYengu
+                            ? "Écrans du prototype Yengu : accueil, recherche et réservation"
+                            : `Capture d'écran du projet ${projet.titre} (à venir)`)
                 }
-                imageFit={estWelcome && !imagePubliee ? "contain" : "cover"}
+                imageFit="cover"
                 langue={langue}
               />
             );
