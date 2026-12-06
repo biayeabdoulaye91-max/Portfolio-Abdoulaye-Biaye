@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f3f4f6"/>
+  <g fill="#fff">
+    <rect x="48" y="42" width="532" height="276" rx="18"/>
+    <rect x="620" y="42" width="532" height="276" rx="18"/>
+    <rect x="48" y="357" width="532" height="276" rx="18"/>
+    <rect x="620" y="357" width="532" height="276" rx="18"/>
+  </g>
+  <image href="/images/creations-personnelles/airbnb.png" x="180" y="65" width="270" height="230" preserveAspectRatio="xMidYMid meet"/>
+  <image href="/images/creations-personnelles/mastercard.png" x="695" y="92" width="382" height="176" preserveAspectRatio="xMidYMid meet"/>
+  <image href="/images/creations-personnelles/adidas.png" x="120" y="407" width="382" height="176" preserveAspectRatio="xMidYMid meet"/>
+  <image href="/images/creations-personnelles/twitter.svg" x="760" y="397" width="230" height="196" preserveAspectRatio="xMidYMid meet"/>
+</svg>
