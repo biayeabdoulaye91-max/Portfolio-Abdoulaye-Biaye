@@ -1,4 +1,5 @@
 ﻿import { Conteneur } from "@/components/ui/conteneur";
+import Image from "next/image";
 import { CarteProjet } from "@/components/public/carte-projet";
 import type { ImagesPortfolio } from "@/lib/medias-publics";
 import type { ProjetPublie } from "@/lib/contenus-publics";
@@ -6,6 +7,13 @@ import type { Langue } from "@/lib/localisation";
 
 const prototypeInaUrl =
   "https://www.figma.com/proto/E1ZjLtpeMUsmXpre1SKBNG/INA-Store-%E2%80%93-UI-Design-Challenge--copie-?node-id=2021-246&p=f&t=iOslC3mhaWKKxLaC-1&scaling=min-zoom&content-scaling=fixed&page-id=1%3A3&starting-point-node-id=2021%3A246&show-proto-sidebar=1";
+
+const creationsPersonnelles = [
+  { nom: "Airbnb", fichier: "airbnb.png" },
+  { nom: "Mastercard", fichier: "mastercard.png" },
+  { nom: "Adidas", fichier: "adidas.png" },
+  { nom: "Twitter", fichier: "twitter.svg" },
+];
 
 // Projets (temporaire — branchés sur la base plus tard)
 const projetsParDefaut: Array<{
@@ -203,6 +211,40 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
             );
           })}
         </div>
+
+        <section className="mt-16" aria-labelledby="creations-personnelles-titre">
+          <div className="mb-7 max-w-2xl">
+            <h3 id="creations-personnelles-titre" className="text-titre-2 md:text-titre-2-md text-texte-principal">
+              {langue === "en" ? "Personal creations" : "Créations personnelles"}
+            </h3>
+            <p className="mt-3 text-corps text-texte-secondaire">
+              {langue === "en"
+                ? "Personal logo studies, created independently and not affiliated with the brands shown."
+                : "Études de logos réalisées à titre personnel, sans affiliation avec les marques représentées."}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {creationsPersonnelles.map((creation) => (
+              <figure key={creation.nom} className="overflow-hidden rounded-carte bg-white shadow-carte">
+                <div className="relative aspect-square w-full bg-white">
+                  <Image
+                    src={`/images/creations-personnelles/${creation.fichier}`}
+                    alt={langue === "en" ? `Personal logo study: ${creation.nom}` : `Étude personnelle du logo ${creation.nom}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-contain p-7"
+                  />
+                </div>
+                <figcaption className="border-t border-gris-clair px-5 py-4">
+                  <p className="font-medium text-texte-principal">{creation.nom}</p>
+                  <p className="mt-1 text-petit text-texte-secondaire">
+                    {langue === "en" ? "Personal logo study" : "Étude de logo personnelle"}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
       </Conteneur>
     </section>
   );
