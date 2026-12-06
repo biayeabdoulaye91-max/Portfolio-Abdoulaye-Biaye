@@ -63,6 +63,13 @@ const projetsParDefaut: Array<{
     technologies: ["Illustrator", "Reproduction graphique"],
     lienEtude: "/projets/reproduction-de-logo",
   },
+  {
+    slug: "creation-affiches",
+    titre: "Création d’affiches",
+    description: "Sélection de créations personnelles : affiches publicitaires, événementielles et de sensibilisation.",
+    technologies: ["Photoshop", "Design graphique", "Création publicitaire"],
+    lienEtude: "/projets/creation-affiches",
+  },
 ];
 
 const projetsParDefautEn: typeof projetsParDefaut = [
@@ -113,6 +120,13 @@ const projetsParDefautEn: typeof projetsParDefaut = [
     technologies: ["Illustrator", "Graphic reproduction"],
     lienEtude: "/en/projects/reproduction-de-logo",
   },
+  {
+    slug: "creation-affiches",
+    titre: "Poster design",
+    description: "A selection of personal advertising, event and awareness poster designs.",
+    technologies: ["Photoshop", "Graphic design", "Advertising design"],
+    lienEtude: "/en/projects/creation-affiches",
+  },
 ];
 
 // Section Projets (REGLES_DESIGN.md §4 et §7)
@@ -146,6 +160,7 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
             const estBelle = projet.slug === "clip-factory-belle";
             const estDolima = projet.slug === "pub-lab-dolima";
             const estReproductionLogo = projet.slug === "reproduction-de-logo";
+            const estCreationAffiches = projet.slug === "creation-affiches";
             const emplacement = estWelcome
               ? "welcome"
               : estInaStore
@@ -157,6 +172,7 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
                 : estInaStore ? (langue === "en" ? "/en/projects/ina-store" : "/projets/ina-store")
                     : estYengu ? (langue === "en" ? "/en/projects/trouve-ton-activite" : "/projets/trouve-ton-activite")
                     : estReproductionLogo ? (langue === "en" ? "/en/projects/reproduction-de-logo" : "/projets/reproduction-de-logo")
+                    : estCreationAffiches ? (langue === "en" ? "/en/projects/creation-affiches" : "/projets/creation-affiches")
                     : (langue === "en" ? `/en/projects/${projet.slug}` : `/projets/${projet.slug}`)
               : projet.lienEtude;
 
@@ -186,6 +202,8 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
                       ? "/images/projects/clip-factory-belle/miniature.jpg"
                       : estReproductionLogo
                         ? "/images/creations-personnelles/cover.svg"
+                        : estCreationAffiches
+                          ? "/images/affiches/octobre-rose-pink.jpg"
                     : imagePubliee?.src ??
                       (estInaStore
                       ? "/images/projects/ina-store/desktop-cover.webp"
@@ -205,6 +223,8 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
                         ? langue === "en" ? "Preview frame from the Dolima advertisement" : "Aperçu vidéo de la publicité Dolima"
                       : estReproductionLogo
                         ? langue === "en" ? "Four personal logo studies: Airbnb, Mastercard, Adidas and Twitter" : "Quatre études personnelles de logos : Airbnb, Mastercard, Adidas et Twitter"
+                        : estCreationAffiches
+                          ? langue === "en" ? "A selection of personal poster designs" : "Sélection de créations personnelles d’affiches"
                         : imagePubliee?.alt ?? (langue === "en"
                           ? estInaStore
                             ? "Desktop mockup of the INA Store homepage"
