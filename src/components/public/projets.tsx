@@ -4,6 +4,9 @@ import type { ImagesPortfolio } from "@/lib/medias-publics";
 import type { ProjetPublie } from "@/lib/contenus-publics";
 import type { Langue } from "@/lib/localisation";
 
+const prototypeInaUrl =
+  "https://www.figma.com/proto/E1ZjLtpeMUsmXpre1SKBNG/INA-Store-%E2%80%93-UI-Design-Challenge--copie-?node-id=2021-246&p=f&t=iOslC3mhaWKKxLaC-1&scaling=min-zoom&content-scaling=fixed&page-id=1%3A3&starting-point-node-id=2021%3A246&show-proto-sidebar=1";
+
 // Projets (temporaire — branchés sur la base plus tard)
 const projetsParDefaut: Array<{
   slug: string;
@@ -26,8 +29,9 @@ const projetsParDefaut: Array<{
     slug: "ina-store",
     titre: "INA Store – UI Design Challenge",
     description:
-      "Maquette desktop d'un site e-commerce de mode. Version mobile à venir.",
+      "Maquettes desktop et mobile d’un site e-commerce de mode.",
     technologies: ["Figma", "UI Design", "E-commerce"],
+    lienDemo: prototypeInaUrl,
     lienEtude: "/projets/ina-store",
   },
   {
@@ -54,8 +58,9 @@ const projetsParDefautEn: typeof projetsParDefaut = [
     slug: "ina-store",
     titre: "INA Store – UI Design Challenge",
     description:
-      "Desktop mockup of a fashion e-commerce website. Mobile version coming soon.",
+      "Desktop and mobile mockups for a fashion e-commerce website.",
     technologies: ["Figma", "UI Design", "E-commerce"],
+    lienDemo: prototypeInaUrl,
     lienEtude: "/en/projects/ina-store",
   },
   {
@@ -110,9 +115,19 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
               <CarteProjet
                 key={"id" in projet ? projet.id : projet.slug}
                 titre={projet.titre}
-                description={"description_courte" in projet ? projet.description_courte : projet.description}
+                description={
+                  estInaStore
+                    ? langue === "en"
+                      ? "Desktop and mobile mockups for a fashion e-commerce website."
+                      : "Maquettes desktop et mobile d’un site e-commerce de mode."
+                    : "description_courte" in projet ? projet.description_courte : projet.description
+                }
                 technologies={projet.technologies}
-                lienDemo={"url_demo" in projet ? projet.url_demo ?? undefined : projet.lienDemo}
+                lienDemo={
+                  "url_demo" in projet
+                    ? projet.url_demo ?? (estInaStore ? prototypeInaUrl : undefined)
+                    : projet.lienDemo ?? (estInaStore ? prototypeInaUrl : undefined)
+                }
                 lienCode={"url_code" in projet ? projet.url_code ?? undefined : undefined}
                 lienEtude={lienEtude}
                 imageSrc={
