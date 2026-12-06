@@ -42,6 +42,20 @@ const projetsParDefaut: Array<{
     technologies: ["Figma", "UI/UX", "Prototypage"],
     lienEtude: "/projets/trouve-ton-activite",
   },
+  {
+    slug: "clip-factory-belle",
+    titre: "Clip Factory — Belle",
+    description: "Clip musical de Belle : interprétation à l’écran et direction artistique.",
+    technologies: ["Clip musical", "Direction artistique", "Interprétation"],
+    lienEtude: "/projets/clip-factory-belle",
+  },
+  {
+    slug: "pub-lab-dolima",
+    titre: "Pub Lab — Dolima",
+    description: "Publicité Dolima : direction artistique.",
+    technologies: ["Publicité", "Direction artistique"],
+    lienEtude: "/projets/pub-lab-dolima",
+  },
 ];
 
 const projetsParDefautEn: typeof projetsParDefaut = [
@@ -71,12 +85,29 @@ const projetsParDefautEn: typeof projetsParDefaut = [
     technologies: ["Figma", "UI/UX", "Prototyping"],
     lienEtude: "/en/projects/trouve-ton-activite",
   },
+  {
+    slug: "clip-factory-belle",
+    titre: "Clip Factory — Belle",
+    description: "Music video for Belle: on-screen performance and art direction.",
+    technologies: ["Music video", "Art direction", "Performance"],
+    lienEtude: "/en/projects/clip-factory-belle",
+  },
+  {
+    slug: "pub-lab-dolima",
+    titre: "Pub Lab — Dolima",
+    description: "Dolima advertisement: art direction.",
+    technologies: ["Advertisement", "Art direction"],
+    lienEtude: "/en/projects/pub-lab-dolima",
+  },
 ];
 
 // Section Projets (REGLES_DESIGN.md §4 et §7)
 // Mobile : une carte par ligne — Tablette : deux cartes — Ordinateur : trois cartes
 export function Projets({ images = {}, projets, langue = "fr" }: { images?: ImagesPortfolio; projets?: ProjetPublie[]; langue?: Langue }) {
-  const donnees = projets === undefined ? (langue === "en" ? projetsParDefautEn : projetsParDefaut) : projets;
+  const projetsParDefautLangue = langue === "en" ? projetsParDefautEn : projetsParDefaut;
+  const donnees = projets === undefined
+    ? projetsParDefautLangue
+    : [...projets, ...projetsParDefautLangue.filter((projet) => !projets.some((publie) => publie.slug === projet.slug))];
   return (
     <section
       id="projets"
@@ -98,6 +129,8 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
             const estWelcome = projet.slug === "welcome";
             const estInaStore = projet.slug === "ina-store";
             const estYengu = projet.slug === "trouve-ton-activite";
+            const estBelle = projet.slug === "clip-factory-belle";
+            const estDolima = projet.slug === "pub-lab-dolima";
             const emplacement = estWelcome
               ? "welcome"
               : estInaStore
@@ -107,8 +140,8 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
             const lienEtude = "id" in projet
               ? estWelcome ? (langue === "en" ? "/en/projects/welcome" : "/projets/welcome")
                 : estInaStore ? (langue === "en" ? "/en/projects/ina-store" : "/projets/ina-store")
-                  : estYengu ? (langue === "en" ? "/en/projects/trouve-ton-activite" : "/projets/trouve-ton-activite")
-                    : undefined
+                    : estYengu ? (langue === "en" ? "/en/projects/trouve-ton-activite" : "/projets/trouve-ton-activite")
+                    : (langue === "en" ? `/en/projects/${projet.slug}` : `/projets/${projet.slug}`)
               : projet.lienEtude;
 
             return (
@@ -133,6 +166,8 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
                 imageSrc={
                   estWelcome
                     ? "/images/projects/welcome/dakar-connect-cover.jpg"
+                    : estBelle
+                      ? "/images/projects/clip-factory-belle/miniature.jpg"
                     : imagePubliee?.src ??
                       (estInaStore
                       ? "/images/projects/ina-store/desktop-cover.webp"
@@ -140,23 +175,27 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
                         ? "/images/projects/trouve-ton-activite/apercu-yengu.webp"
                         : undefined)
                 }
+                videoSrc={estDolima ? "/videos/dolima.mp4" : undefined}
                 imageAlt={
                   estWelcome
                     ? langue === "en"
                       ? "Dakar Connect logo, enlarged to fill the project card without a circle"
                       : "Logo Dakar Connect agrandi dans le cadre du projet, sans cercle"
-                    : imagePubliee?.alt ??
-                      (langue === "en"
-                        ? estInaStore
-                          ? "Desktop mockup of the INA Store homepage"
-                          : estYengu
-                            ? "Yengu prototype screens: home, search and booking"
-                            : `Project screenshot for ${projet.titre} (coming soon)`
-                        : estInaStore
-                          ? "Maquette desktop de la page d’accueil INA Store"
-                          : estYengu
-                            ? "Écrans du prototype Yengu : accueil, recherche et réservation"
-                            : `Capture d'écran du projet ${projet.titre} (à venir)`)
+                    : estBelle
+                      ? langue === "en" ? "Belle music video thumbnail at sunset" : "Miniature du clip Belle au coucher du soleil"
+                      : estDolima
+                        ? langue === "en" ? "Preview frame from the Dolima advertisement" : "Aperçu vidéo de la publicité Dolima"
+                        : imagePubliee?.alt ?? (langue === "en"
+                          ? estInaStore
+                            ? "Desktop mockup of the INA Store homepage"
+                            : estYengu
+                              ? "Yengu prototype screens: home, search and booking"
+                              : `Project screenshot for ${projet.titre} (coming soon)`
+                          : estInaStore
+                            ? "Maquette desktop de la page d’accueil INA Store"
+                            : estYengu
+                              ? "Écrans du prototype Yengu : accueil, recherche et réservation"
+                              : `Capture d'écran du projet ${projet.titre} (à venir)`)
                 }
                 imageFit="cover"
                 langue={langue}

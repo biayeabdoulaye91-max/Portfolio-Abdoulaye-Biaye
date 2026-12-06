@@ -10,6 +10,7 @@ type CarteProjetProps = {
   lienCode?: string;
   lienEtude?: string;
   imageSrc?: string;
+  videoSrc?: string;
   imageAlt: string;
   imageFit?: "cover" | "contain";
   className?: string;
@@ -27,6 +28,7 @@ export function CarteProjet({
   lienCode,
   lienEtude,
   imageSrc,
+  videoSrc,
   imageAlt,
   imageFit = "cover",
   className,
@@ -48,6 +50,8 @@ export function CarteProjet({
             alt={imageAlt}
             className={`h-full w-full ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
           />
+        ) : videoSrc ? (
+          <video src={videoSrc} className="h-full w-full object-cover" muted playsInline preload="metadata" aria-hidden="true" />
         ) : (
           // Emplacement provisoire (temporaire) — remplacé par la vraie capture plus tard
           <div className="flex h-full w-full items-center justify-center">
