@@ -95,23 +95,17 @@ export default async function InaStorePageEn() {
             </a>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="space-y-8">
             <figure className="overflow-hidden rounded-carte bg-white shadow-carte">
-              <div
-                className="mx-auto max-h-[720px] max-w-[390px] overflow-y-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                tabIndex={0}
-                aria-label="Scroll through the full mobile mockup of the INA Store homepage"
-              >
-                <Image
-                  src="/images/projects/ina-store/mobile-home.jpg"
-                  alt="Full mobile mockup of the INA Store homepage and collections"
-                  width={320}
-                  height={8400}
-                  sizes="(max-width: 768px) 100vw, 390px"
-                  loading="lazy"
-                  className="h-auto w-full"
-                />
-              </div>
+              <Image
+                src="/images/projects/ina-store/mobile-home.jpg"
+                alt="Full mobile mockup of the INA Store homepage and collections"
+                width={320}
+                height={8400}
+                sizes="(max-width: 768px) 100vw, 390px"
+                loading="lazy"
+                className="mx-auto h-auto w-full max-w-[390px]"
+              />
               <figcaption className="border-t border-gris-clair px-5 py-3 text-petit text-texte-secondaire">
                 Mobile homepage — full journey
               </figcaption>

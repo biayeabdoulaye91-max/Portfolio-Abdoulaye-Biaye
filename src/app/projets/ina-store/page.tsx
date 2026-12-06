@@ -90,29 +90,23 @@ export default async function InaStorePage() {
             </a>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="space-y-8">
             <figure className="overflow-hidden rounded-carte bg-white shadow-carte">
-              <div
-                className="mx-auto max-h-[720px] max-w-[390px] overflow-y-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                tabIndex={0}
-                aria-label="Faire défiler la maquette mobile complète de la page d’accueil INA Store"
-              >
-                <Image
-                  src="/images/projects/ina-store/mobile-home.jpg"
-                  alt="Maquette mobile complète de la page d’accueil et des collections INA Store"
-                  width={320}
-                  height={8400}
-                  sizes="(max-width: 768px) 100vw, 390px"
-                  loading="lazy"
-                  className="h-auto w-full"
-                />
-              </div>
+              <Image
+                src="/images/projects/ina-store/mobile-home.jpg"
+                alt="Maquette mobile complète de la page d’accueil et des collections INA Store"
+                width={320}
+                height={8400}
+                sizes="(max-width: 768px) 100vw, 390px"
+                loading="lazy"
+                className="mx-auto h-auto w-full max-w-[390px]"
+              />
               <figcaption className="border-t border-gris-clair px-5 py-3 text-petit text-texte-secondaire">
                 Page d’accueil mobile — parcours complet
               </figcaption>
             </figure>
 
-            <figure className="overflow-hidden rounded-carte bg-principale shadow-carte">
+            <figure className="overflow-hidden rounded-carte bg-white shadow-carte">
               <Image
                 src="/images/projects/ina-store/mobile-newsletter-confirmation.png"
                 alt="Message de confirmation après inscription à la newsletter INA Store"
