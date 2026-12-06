@@ -200,8 +200,10 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
                     ? "/images/projects/welcome/dakar-connect-cover.jpg"
                     : estBelle
                       ? "/images/projects/clip-factory-belle/miniature.jpg"
+                      : estDolima
+                        ? "/images/projects/pub-lab-dolima-cover.jpg"
                       : estReproductionLogo
-                        ? "/images/creations-personnelles/cover.svg"
+                        ? "/images/creations-personnelles/airbnb.png"
                         : estCreationAffiches
                           ? "/images/affiches/octobre-rose-pink.jpg"
                     : imagePubliee?.src ??
@@ -237,7 +239,7 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
                               ? "Écrans du prototype Yengu : accueil, recherche et réservation"
                               : `Capture d'écran du projet ${projet.titre} (à venir)`)
                 }
-                imageFit="cover"
+                imageFit={estReproductionLogo ? "contain" : "cover"}
                 langue={langue}
               />
             );
