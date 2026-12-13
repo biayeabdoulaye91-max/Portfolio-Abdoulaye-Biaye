@@ -22,8 +22,11 @@ export function Certifications({ elements, langue = "fr" }: { elements: Certific
                 <p className="mt-2 text-corps font-medium text-texte-principal">{item.organisme}</p>
                 <p className="mt-1 text-petit text-texte-secondaire">{dateTexte}</p>
                 {item.description && <p className="mt-3 text-corps text-texte-secondaire">{item.description}</p>}
-                {item.url_verification && <a href={item.url_verification} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-petit text-accent underline underline-offset-4">
-                  {langue === "en" ? "Verify certification" : "Vérifier la certification"} <ExternalLink size={15} aria-hidden="true" />
+                {item.url_verification && <a href={item.url_verification} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-champ bg-accent px-4 py-2 text-petit font-medium text-white transition-colors hover:bg-accent-survol">
+                  {/[.]pdf(?:[?#]|$)/i.test(item.url_verification)
+                    ? langue === "en" ? "View certificate" : "Voir le certificat"
+                    : langue === "en" ? "Verify certification" : "Vérifier la certification"}
+                  <ExternalLink size={15} aria-hidden="true" />
                 </a>}
               </article>
             );
