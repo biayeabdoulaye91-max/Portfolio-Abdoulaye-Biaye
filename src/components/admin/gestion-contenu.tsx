@@ -269,7 +269,7 @@ export function GestionContenu() {
           <div>
             <Link href="/" className="text-petit text-accent underline underline-offset-4">Abdoulaye Biaye · Portfolio</Link>
             <h1 className="mt-2 text-titre-1">Contenu du portfolio</h1>
-            <p className="mt-2 max-w-2xl text-corps text-texte-secondaire">Prépare les textes et liens ici, puis publie-les après vérification.</p>
+            <p className="mt-2 max-w-2xl text-corps text-texte-secondaire">Saisis les contenus en français. La version anglaise reprendra le même texte si aucune traduction anglaise n’est enregistrée.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/admin" className="inline-flex h-12 items-center gap-2 rounded-champ border-2 border-principale px-5 font-medium transition-colors duration-200 hover:bg-secondaire"><Image size={17} aria-hidden="true" />Médiathèque</Link>
@@ -296,7 +296,7 @@ export function GestionContenu() {
             {section.singleton && lignes.length > 0 && <button type="button" onClick={() => editer(lignes[0])} className="text-petit text-accent underline underline-offset-4">Charger les valeurs enregistrées</button>}
           </div>
           <form onSubmit={(event) => void enregistrer(event)} className="grid gap-x-6 gap-y-5 md:grid-cols-2">
-            {section.champs.map((champ) => {
+            {section.champs.filter((champ) => !champ.cle.endsWith("_en")).map((champ) => {
               const id = `contenu-${active}-${champ.cle}`;
               const commun = "mt-2 min-h-12 w-full rounded-xl border border-gris-moyen bg-white px-4 text-corps text-texte-principal";
               if (champ.type === "case") return <label key={champ.cle} htmlFor={id} className="flex min-h-12 items-center gap-3 md:col-span-2"><input id={id} type="checkbox" checked={Boolean(form[champ.cle])} onChange={(event) => setForm((old) => ({ ...old, [champ.cle]: event.target.checked }))} className="h-5 w-5 accent-accent" /><span>{champ.libelle}</span></label>;
