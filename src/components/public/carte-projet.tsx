@@ -37,7 +37,7 @@ export function CarteProjet({
   return (
     <article
       className={cn(
-        "group flex flex-col overflow-hidden rounded-carte bg-white shadow-carte transition-shadow duration-200 hover:shadow-carte-survol",
+        "group flex flex-col overflow-hidden rounded-carte bg-white shadow-carte transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-carte-survol motion-reduce:transform-none motion-reduce:transition-none",
         className,
       )}
     >
@@ -48,10 +48,10 @@ export function CarteProjet({
           <img
             src={imageSrc}
             alt={imageAlt}
-            className={`h-full w-full ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
+            className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none ${imageFit === "contain" ? "object-contain" : "object-cover"}`}
           />
         ) : videoSrc ? (
-          <video src={videoSrc} className="h-full w-full object-cover" muted playsInline preload="metadata" aria-hidden="true" />
+          <video src={videoSrc} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none" muted playsInline preload="metadata" aria-hidden="true" />
         ) : (
           // Emplacement provisoire (temporaire) — remplacé par la vraie capture plus tard
           <div className="flex h-full w-full items-center justify-center">

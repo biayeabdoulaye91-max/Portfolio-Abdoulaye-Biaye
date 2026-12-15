@@ -152,7 +152,7 @@ export function Competences({ langue = "fr" }: { competences?: unknown[]; langue
             return (
               <article
                 key={domaine.nom}
-                className="flex flex-col gap-5 rounded-carte bg-white p-6 shadow-carte animate-fondu-vers-haut"
+                className="flex flex-col gap-5 rounded-carte bg-white p-6 shadow-carte transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-carte-survol motion-reduce:transform-none motion-reduce:transition-none animate-fondu-vers-haut"
               >
                 <div className="flex items-center gap-3">
                   <span

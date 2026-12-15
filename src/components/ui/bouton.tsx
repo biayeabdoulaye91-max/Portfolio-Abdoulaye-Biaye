@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 // Variantes de bouton (REGLES_DESIGN.md §5) : pilule, hauteur 48px
 const boutonVariants = cva(
-  "inline-flex h-12 items-center justify-center gap-2 rounded-pilule px-6 text-corps font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-100",
+  "inline-flex h-12 items-center justify-center gap-2 rounded-pilule px-6 text-corps font-medium transition-[transform,background-color,color] duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transform-none motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-100",
   {
     variants: {
       variante: {
