@@ -7,9 +7,9 @@ import { cheminAutreLangue, type Langue } from "@/lib/localisation";
 export function SelecteurLangue({ langue }: { langue: Langue }) {
   const chemin = usePathname();
   const pathname = chemin ?? "/";
-  const langueActive = chemin === null
-    ? langue
-    : /^\/en(?:\/|$)/.test(chemin) ? "en" : "fr";
+  // La langue affichée par la page est la source de vérité pour l’état actif.
+  // Le chemin sert uniquement à construire le lien vers l’autre version.
+  const langueActive = langue;
   const autreChemin = cheminAutreLangue(pathname, langueActive);
   const libelleGroupe = langueActive === "en" ? "Language" : "Langue";
 
