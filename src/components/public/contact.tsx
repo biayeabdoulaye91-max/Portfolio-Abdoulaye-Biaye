@@ -177,7 +177,7 @@ export function Contact({ profil, liensSociaux, langue = "fr" }: { profil?: Prof
   }
 
   return (
-    <section id="contact" className="py-16 md:py-24" aria-labelledby="contact-titre">
+    <section id="contact" data-scroll-reveal className="py-16 md:py-24" aria-labelledby="contact-titre">
       <Conteneur>
         <div className="mb-8 animate-fondu-vers-haut">
           <p className="mb-2 text-petit font-medium uppercase tracking-[0.16em] text-accent">{texte.tag}</p>

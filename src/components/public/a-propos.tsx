@@ -9,6 +9,7 @@ export function APropos({ profil, langue = "fr" }: { profil?: ProfilPublie | nul
   return (
     <section
       id="a-propos"
+      data-scroll-reveal
       className="py-16 md:py-24"
       aria-labelledby="a-propos-titre"
     >

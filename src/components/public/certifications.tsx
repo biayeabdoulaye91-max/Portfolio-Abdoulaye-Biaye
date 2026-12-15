@@ -6,7 +6,7 @@ import type { Langue } from "@/lib/localisation";
 export function Certifications({ elements, langue = "fr" }: { elements: CertificationPubliee[]; langue?: Langue }) {
   if (!elements.length) return null;
   return (
-    <section id="certifications" className="py-16 md:py-24" aria-labelledby="certifications-titre">
+    <section id="certifications" data-scroll-reveal className="py-16 md:py-24" aria-labelledby="certifications-titre">
       <Conteneur>
         <h2 id="certifications-titre" className="mb-8 text-titre-2 md:text-titre-2-md text-texte-principal">
           {langue === "en" ? "Certifications" : "Certifications"}

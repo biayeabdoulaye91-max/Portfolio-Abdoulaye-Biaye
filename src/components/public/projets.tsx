@@ -139,6 +139,7 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
   return (
     <section
       id="projets"
+      data-scroll-reveal
       className="py-16 md:py-24"
       aria-labelledby="projets-titre"
     >

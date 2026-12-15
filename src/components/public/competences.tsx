@@ -135,6 +135,7 @@ export function Competences({ langue = "fr" }: { competences?: unknown[]; langue
   return (
     <section
       id="competences"
+      data-scroll-reveal
       className="py-16 md:py-24"
       aria-labelledby="competences-titre"
     >

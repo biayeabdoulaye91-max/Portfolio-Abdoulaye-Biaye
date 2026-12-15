@@ -5,6 +5,7 @@ import { chargerThemeInitial } from "@/lib/apparence-publique";
 import { chargerNumeroWhatsAppPublie } from "@/lib/whatsapp-server";
 import { WhatsAppFlottant } from "@/components/public/whatsapp-flottant";
 import { TraceurVisites } from "@/components/public/traceur-visites";
+import { AnimationsAuScroll } from "@/components/public/animations-au-scroll";
 
 // Police unique : DM Sans (REGLES_DESIGN.md §3)
 const dmSans = localFont({
@@ -36,6 +37,7 @@ export default async function RootLayout({
       </head>
       <body className="font-sans antialiased">
         <TraceurVisites />
+        <AnimationsAuScroll />
         {children}
         <WhatsAppFlottant numero={numeroWhatsApp} />
       </body>

@@ -17,6 +17,18 @@
   *:focus-visible { outline: 2px solid theme("colors.accent.DEFAULT"); outline-offset: 2px; }
 }
 
+/* Révéler les sections lorsqu’elles arrivent dans l’écran, sans masquer le contenu sans JavaScript. */
+@keyframes revelation-scroll {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+[data-scroll-reveal].scroll-reveal-pending { opacity: 0; transform: translateY(18px); }
+[data-scroll-reveal].scroll-reveal-visible { animation: revelation-scroll 600ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal].scroll-reveal-pending { opacity: 1; transform: none; }
+  [data-scroll-reveal].scroll-reveal-visible { animation: none; }
+}
+
 /* Palette sombre conforme à REGLES_DESIGN.md. */
 html.dark { color-scheme: dark; }
 html.dark body,

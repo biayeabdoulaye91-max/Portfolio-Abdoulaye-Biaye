@@ -177,6 +177,7 @@ export function Experiences({ experiences: publiees, langue = "fr" }: { experien
   return (
     <section
       id="experiences"
+      data-scroll-reveal
       className="py-16 md:py-24"
       aria-labelledby="experiences-titre"
     >
