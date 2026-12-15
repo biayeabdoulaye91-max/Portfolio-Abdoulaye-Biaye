@@ -17,7 +17,7 @@ export function SelecteurLangue({ langue }: { langue: Langue }) {
     <div role="group" aria-label={libelleGroupe} className="flex shrink-0 items-center gap-1 text-petit">
       {langueActive === "fr" ? (
         <>
-          <span aria-current="page" className="rounded-pilule px-2 py-2 font-medium text-texte-principal">
+          <span aria-current="page" className="rounded-pilule bg-accent/10 px-2 py-2 font-medium text-accent dark:bg-accent-logo/15 dark:text-accent-logo">
             <span className="sr-only">Français</span>
             <span aria-hidden="true">FR</span>
           </span>
@@ -25,7 +25,7 @@ export function SelecteurLangue({ langue }: { langue: Langue }) {
             href={autreChemin}
             hrefLang="en"
             aria-label="English"
-            className="rounded-pilule px-2 py-2 text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="rounded-pilule px-2 py-2 text-texte-secondaire transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:text-texte-sur-sombre dark:hover:text-accent-logo"
           >
             ENG
           </Link>
@@ -36,11 +36,11 @@ export function SelecteurLangue({ langue }: { langue: Langue }) {
             href={autreChemin}
             hrefLang="fr"
             aria-label="Français"
-            className="rounded-pilule px-2 py-2 text-accent underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="rounded-pilule px-2 py-2 text-texte-secondaire transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:text-texte-sur-sombre dark:hover:text-accent-logo"
           >
             FR
           </Link>
-          <span aria-current="page" className="rounded-pilule px-2 py-2 font-medium text-texte-principal">
+          <span aria-current="page" className="rounded-pilule bg-accent/10 px-2 py-2 font-medium text-accent dark:bg-accent-logo/15 dark:text-accent-logo">
             <span className="sr-only">English</span>
             <span aria-hidden="true">ENG</span>
           </span>
