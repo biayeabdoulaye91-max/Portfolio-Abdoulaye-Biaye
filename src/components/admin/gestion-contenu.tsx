@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2, Image, Pencil, Plus, Save, Trash2, Upload } from "lucide-react";
+import { ListeProjets } from "./liste-projets";
 
 type Section = "profil" | "competences" | "projets" | "experiences" | "liens_sociaux" | "apparence" | "seo";
 type Ligne = Record<string, unknown> & { id?: string; singleton?: boolean };
@@ -290,9 +291,11 @@ export function GestionContenu() {
         {erreur && <p className="mb-5 flex items-start gap-2 rounded-xl border border-erreur bg-white p-4 text-petit text-erreur" role="alert"><AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />{erreur}</p>}
         {message && <p className="mb-5 flex items-start gap-2 rounded-xl border border-succes bg-white p-4 text-petit text-texte-principal" role="status"><CheckCircle2 size={18} className="mt-0.5 shrink-0 text-succes" aria-hidden="true" />{message}</p>}
 
+        {active === "projets" && <ListeProjets projets={lignes} chargement={chargement} onModifier={editer} onSupprimer={(ligne) => void supprimer(ligne)} onActualiser={() => void charger()} onAjouter={() => { editer(); document.getElementById("admin-contenu-formulaire")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />}
+
         <section className="mb-8 rounded-carte border border-gris-clair bg-white p-5 shadow-sm md:p-8" aria-labelledby="admin-contenu-formulaire">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <h3 id="admin-contenu-formulaire" className="text-titre-3">{edition ? "Modifier le contenu" : section.singleton && lignes.length ? "Mettre à jour" : "Ajouter un contenu"}</h3>
+            <h3 id="admin-contenu-formulaire" className="scroll-mt-5 text-titre-3">{active === "projets" ? (edition ? "Modifier le projet" : "Ajouter un projet") : edition ? "Modifier le contenu" : section.singleton && lignes.length ? "Mettre à jour" : "Ajouter un contenu"}</h3>
             {section.singleton && lignes.length > 0 && <button type="button" onClick={() => editer(lignes[0])} className="text-petit text-accent underline underline-offset-4">Charger les valeurs enregistrées</button>}
           </div>
           <form onSubmit={(event) => void enregistrer(event)} className="grid gap-x-6 gap-y-5 md:grid-cols-2">
@@ -316,7 +319,7 @@ export function GestionContenu() {
           </form>
         </section>
 
-        {!section.singleton && <section aria-labelledby="contenus-enregistres">
+        {!section.singleton && active !== "projets" && <section aria-labelledby="contenus-enregistres">
           <div className="mb-4 flex items-center justify-between gap-4"><h3 id="contenus-enregistres" className="text-titre-3">Contenus enregistrés</h3><button type="button" onClick={() => void charger()} className="text-petit text-accent underline underline-offset-4">Actualiser</button></div>
           {chargement ? <p className="py-6 text-corps text-texte-secondaire">Chargement…</p> : lignes.length === 0 ? <p className="rounded-carte border border-dashed border-gris-moyen bg-white p-6 text-corps text-texte-secondaire">Aucun contenu pour le moment.</p> :
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{lignes.map((ligne, index) => <article key={String(ligne.id ?? index)} className="rounded-carte border border-gris-clair bg-white p-5 shadow-sm">
