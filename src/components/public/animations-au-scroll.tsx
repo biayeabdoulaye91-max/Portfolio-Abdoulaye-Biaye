@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export function AnimationsAuScroll() {
+  const chemin = usePathname();
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
 
@@ -18,7 +20,7 @@ export function AnimationsAuScroll() {
 
     for (const element of elements) {
       const bounds = element.getBoundingClientRect();
-      const alreadyVisible = bounds.top < window.innerHeight && bounds.bottom > 0;
+      const alreadyVisible = bounds.top < window.innerHeight && bounds.bottom > 0 && bounds.left < window.innerWidth && bounds.right > 0;
       if (alreadyVisible) element.classList.add("scroll-reveal-visible");
       else {
         element.classList.add("scroll-reveal-pending");
@@ -26,8 +28,11 @@ export function AnimationsAuScroll() {
       }
     }
 
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      elements.forEach((element) => element.classList.remove("scroll-reveal-pending", "scroll-reveal-visible"));
+    };
+  }, [chemin]);
 
   return null;
 }

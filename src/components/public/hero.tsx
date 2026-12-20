@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { Briefcase, GraduationCap, Laptop, Search, Sparkles } from "lucide-react";
 import { Conteneur } from "@/components/ui/conteneur";
 import { Bouton } from "@/components/ui/bouton";
+import { BandeCompetences } from "@/components/public/bande-competences";
 import type { ImagePortfolio } from "@/lib/medias-publics";
 import type { ProfilPublie } from "@/lib/contenus-publics";
 import type { Langue } from "@/lib/localisation";
@@ -98,6 +99,7 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
   }, []);
 
   return (
+    <>
     <section
       ref={heroRef}
       className="relative isolate overflow-hidden bg-fond-clair dark:bg-fond-sombre lg:min-h-[680px]"
@@ -170,7 +172,7 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
       </div>
 
       <Conteneur className="relative z-10 lg:grid lg:min-h-[680px] lg:grid-cols-2 lg:items-center">
-        <div className="flex w-full flex-col gap-6 py-12 md:py-16 lg:py-24 lg:pr-8">
+        <div className="hero-entree flex w-full flex-col gap-6 py-12 md:py-16 lg:py-24 lg:pr-8">
           <p className="-rotate-2 text-[40px] font-bold leading-[1.2] text-texte-principal sm:text-5xl md:text-[56px]">
             {langue === "en" ? "Hello" : "Bonjour"}
           </p>
@@ -204,5 +206,7 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
         </div>
       </Conteneur>
     </section>
+    <BandeCompetences langue={langue} />
+    </>
   );
 }

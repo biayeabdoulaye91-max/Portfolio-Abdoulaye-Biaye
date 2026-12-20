@@ -1,5 +1,6 @@
 ﻿import { Conteneur } from "@/components/ui/conteneur";
 import { CarteProjet } from "@/components/public/carte-projet";
+import { RailProjets } from "@/components/public/rail-projets";
 import type { ImagesPortfolio } from "@/lib/medias-publics";
 import type { ProjetPublie } from "@/lib/contenus-publics";
 import type { Langue } from "@/lib/localisation";
@@ -139,7 +140,6 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
   return (
     <section
       id="projets"
-      data-scroll-reveal
       className="py-16 md:py-24"
       aria-labelledby="projets-titre"
     >
@@ -147,13 +147,14 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
         {/* Titre de section */}
         <h2
           id="projets-titre"
-          className="mb-8 text-titre-2 md:text-titre-2-md text-texte-principal animate-fondu-vers-haut"
+          data-scroll-reveal
+          className="mb-8 text-titre-2 md:text-titre-2-md text-texte-principal"
         >
           {langue === "en" ? "Projects" : "Projets"}
         </h2>
 
         {/* Grille responsive : 1 / 2 / 3 colonnes (REGLES_DESIGN.md §4) */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <RailProjets langue={langue}>
           {donnees.map((projet) => {
             const estWelcome = projet.slug === "welcome";
             const estInaStore = projet.slug === "ina-store";
@@ -245,7 +246,7 @@ export function Projets({ images = {}, projets, langue = "fr" }: { images?: Imag
               />
             );
           })}
-        </div>
+        </RailProjets>
 
       </Conteneur>
     </section>
