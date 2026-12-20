@@ -53,7 +53,7 @@ function iconeDisponibilite(statut: string | null | undefined) {
 }
 
 // Le portrait détouré laisse apparaître le halo sans masquer le fond du site.
-export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { photo?: ImagePortfolio; profil?: ProfilPublie | null; statutProfessionnel?: ProfilPublie["statut_professionnel"]; langue?: Langue }) {
+export function Hero({ photo, profil, statutProfessionnel, cvDisponible = false, langue = "fr" }: { photo?: ImagePortfolio; profil?: ProfilPublie | null; statutProfessionnel?: ProfilPublie["statut_professionnel"]; cvDisponible?: boolean; langue?: Langue }) {
   const statut = statutProfessionnel ?? profil?.statut_professionnel;
   const badge = libelleDisponibilite(statut, langue);
   const IconeBadge = iconeDisponibilite(statut);
@@ -201,7 +201,7 @@ export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { ph
             <Bouton variante="secondaire" href="#contact">
               {langue === "en" ? "Contact me" : "Me contacter"}
             </Bouton>
-            {profil?.cv_chemin && <Bouton variante="texte" href="/api/cv">{langue === "en" ? "Download my CV" : "Télécharger mon CV"}</Bouton>}
+            {cvDisponible && <Bouton variante="texte" href="/api/cv">{langue === "en" ? "Download my CV" : "Télécharger mon CV"}</Bouton>}
           </div>
         </div>
       </Conteneur>

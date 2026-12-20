@@ -94,6 +94,11 @@ function statutValide(statut: unknown): statut is "publie" | "archive" | "brouil
   return statut === "publie" || statut === "archive" || statut === "brouillon";
 }
 
+function identifiantProjet(titre: string) {
+  return titre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "projet";
+}
+
 export function GestionContenu() {
   const [active, setActive] = useState<Section>("profil");
   const section = useMemo(() => sections.find((item) => item.id === active)!, [active]);
@@ -227,6 +232,14 @@ export function GestionContenu() {
       else if (champ.type === "nombre") valeurs[champ.cle] = value === "" || value == null ? null : Number(value);
       else valeurs[champ.cle] = value;
     }
+    if (active === "projets" && !edition) {
+      const base = identifiantProjet(String(valeurs.titre ?? ""));
+      let identifiant = base;
+      let numero = 2;
+      while (lignes.some((ligne) => ligne.slug === identifiant)) identifiant = `${base}-${numero++}`;
+      valeurs.slug = identifiant;
+      if (!valeurs.ordre) valeurs.ordre = Math.max(0, ...lignes.map((ligne) => Number(ligne.ordre) || 0)) + 1;
+    }
     try {
       const response = await fetch("/api/admin/contenu", {
         method: "POST",
@@ -291,6 +304,8 @@ export function GestionContenu() {
         {erreur && <p className="mb-5 flex items-start gap-2 rounded-xl border border-erreur bg-white p-4 text-petit text-erreur" role="alert"><AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />{erreur}</p>}
         {message && <p className="mb-5 flex items-start gap-2 rounded-xl border border-succes bg-white p-4 text-petit text-texte-principal" role="status"><CheckCircle2 size={18} className="mt-0.5 shrink-0 text-succes" aria-hidden="true" />{message}</p>}
 
+        {active === "profil" && <p className="mb-5 rounded-xl border border-gris-clair bg-white p-4 text-petit text-texte-secondaire">Pour afficher le bouton « Télécharger mon CV », téléverse le PDF, choisis « Publié » pour le profil puis enregistre le profil. La mise à jour du site peut prendre quelques minutes.</p>}
+
         {active === "projets" && <ListeProjets projets={lignes} chargement={chargement} onModifier={editer} onSupprimer={(ligne) => void supprimer(ligne)} onActualiser={() => void charger()} onAjouter={() => { editer(); document.getElementById("admin-contenu-formulaire")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />}
 
         <section className="mb-8 rounded-carte border border-gris-clair bg-white p-5 shadow-sm md:p-8" aria-labelledby="admin-contenu-formulaire">
@@ -299,17 +314,17 @@ export function GestionContenu() {
             {section.singleton && lignes.length > 0 && <button type="button" onClick={() => editer(lignes[0])} className="text-petit text-accent underline underline-offset-4">Charger les valeurs enregistrées</button>}
           </div>
           <form onSubmit={(event) => void enregistrer(event)} className="grid gap-x-6 gap-y-5 md:grid-cols-2">
-            {section.champs.filter((champ) => !champ.cle.endsWith("_en")).map((champ) => {
+            {section.champs.filter((champ) => !champ.cle.endsWith("_en") && !(active === "projets" && champ.cle === "slug")).map((champ) => {
               const id = `contenu-${active}-${champ.cle}`;
               const commun = "mt-2 min-h-12 w-full rounded-xl border border-gris-moyen bg-white px-4 text-corps text-texte-principal";
               if (champ.type === "case") return <label key={champ.cle} htmlFor={id} className="flex min-h-12 items-center gap-3 md:col-span-2"><input id={id} type="checkbox" checked={Boolean(form[champ.cle])} onChange={(event) => setForm((old) => ({ ...old, [champ.cle]: event.target.checked }))} className="h-5 w-5 accent-accent" /><span>{champ.libelle}</span></label>;
               return <div key={champ.cle} className={champ.type === "zone" || champ.type === "fichier" ? "md:col-span-2" : ""}>
-                <label htmlFor={id} className="text-corps">{champ.libelle}{champ.requis ? " *" : ""}</label>
+                <label htmlFor={id} className="text-corps">{active === "projets" && champ.cle === "ordre" ? "Position sur le site" : champ.libelle}{champ.requis ? " *" : ""}</label>
                 {champ.type === "zone" ? <textarea id={id} required={champ.requis && (active !== "profil" || form.statut === "publie")} maxLength={champ.maxLength} value={String(form[champ.cle] ?? "")} onChange={(event) => setForm((old) => ({ ...old, [champ.cle]: event.target.value }))} className={`${commun} min-h-28 py-3`} />
                   : champ.type === "fichier" ? <div className="mt-2 grid gap-3 sm:grid-cols-[1fr_auto]"><input id={id} type="file" accept="application/pdf,.pdf" onChange={(event) => setFichierCv(event.target.files?.[0] ?? null)} className={`${commun} mt-0 py-2 file:mr-3 file:rounded-champ file:border-0 file:bg-secondaire file:px-4 file:py-2`} /><button type="button" onClick={() => void televerserCv()} disabled={envoiCv || !fichierCv} className="inline-flex h-12 items-center justify-center gap-2 rounded-champ bg-accent px-5 font-medium text-white transition-colors hover:bg-accent-survol disabled:cursor-not-allowed disabled:bg-gris-clair disabled:text-gris-moyen"><Upload size={17} aria-hidden="true" />{envoiCv ? "Envoi…" : "Téléverser le CV"}</button><p className="text-petit text-texte-secondaire sm:col-span-2" role="status">{fichierCv ? `PDF sélectionné : ${fichierCv.name} (${(fichierCv.size / 1_000_000).toFixed(2)} Mo).` : cvEnAttenteEnregistrement ? "Nouveau CV téléversé dans le stockage privé, en attente d’enregistrement du profil." : form[champ.cle] ? "Un CV est associé au profil enregistré." : "Aucun CV associé pour le moment."} {champ.aide}</p></div>
                   : champ.type === "choix" ? <select id={id} required={champ.requis} value={String(form[champ.cle] ?? "")} onChange={(event) => setForm((old) => ({ ...old, [champ.cle]: event.target.value }))} className={commun}>{champ.options?.map((option) => <option key={option.valeur} value={option.valeur}>{option.libelle}</option>)}</select>
                     : <input id={id} type={champ.type === "nombre" ? "number" : champ.type === "liste" ? "text" : champ.type ?? "text"} required={champ.requis && (active !== "profil" || form.statut === "publie")} min={champ.cle === "niveau" ? 1 : undefined} max={champ.cle === "niveau" ? 5 : undefined} maxLength={champ.maxLength} value={String(form[champ.cle] ?? "")} onChange={(event) => setForm((old) => ({ ...old, [champ.cle]: event.target.value }))} className={commun} />}
-                {champ.aide && <p className="mt-1 text-petit text-texte-secondaire">{champ.aide}</p>}
+                {active === "projets" && champ.cle === "ordre" ? <p className="mt-1 text-petit text-texte-secondaire">Les petits nombres apparaissent en premier. Laisse 0 pour placer un nouveau projet à la fin.</p> : champ.aide && <p className="mt-1 text-petit text-texte-secondaire">{champ.aide}</p>}
               </div>;
             })}
             <div className="flex flex-wrap gap-3 md:col-span-2">
