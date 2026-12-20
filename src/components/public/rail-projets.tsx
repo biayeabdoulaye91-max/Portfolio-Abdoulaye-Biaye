@@ -48,10 +48,10 @@ export function RailProjets({ children, langue = "fr" }: { children: ReactNode; 
         <div className="h-1 flex-1 overflow-hidden rounded-pilule bg-gris-clair" aria-hidden="true">
           <div className="h-full rounded-pilule bg-accent transition-[width] duration-200 motion-reduce:transition-none" style={{ width: `${Math.max(12, position * 100)}%` }} />
         </div>
-        <button type="button" onClick={() => avancer(-1)} disabled={position <= 0.01} aria-label={langue === "en" ? "Previous projects" : "Projets précédents"} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gris-moyen text-texte-principal transition-colors hover:bg-secondaire disabled:opacity-40">
+        <button type="button" onClick={() => avancer(-1)} disabled={position <= 0.01} aria-label={langue === "en" ? "Previous projects" : "Projets précédents"} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gris-moyen text-texte-principal transition-colors enabled:hover:border-accent enabled:hover:bg-accent enabled:hover:text-white disabled:opacity-40">
           <ChevronLeft size={20} aria-hidden="true" />
         </button>
-        <button type="button" onClick={() => avancer(1)} disabled={!defilementPossible || position >= 0.99} aria-label={langue === "en" ? "Next projects" : "Projets suivants"} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gris-moyen text-texte-principal transition-colors hover:bg-secondaire disabled:opacity-40">
+        <button type="button" onClick={() => avancer(1)} disabled={!defilementPossible || position >= 0.99} aria-label={langue === "en" ? "Next projects" : "Projets suivants"} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gris-moyen text-texte-principal transition-colors enabled:hover:border-accent enabled:hover:bg-accent enabled:hover:text-white disabled:opacity-40">
           <ChevronRight size={20} aria-hidden="true" />
         </button>
       </div>
