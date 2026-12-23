@@ -53,7 +53,7 @@ function iconeDisponibilite(statut: string | null | undefined) {
 }
 
 // Le portrait détouré laisse apparaître le halo sans masquer le fond du site.
-export function Hero({ photo, profil, statutProfessionnel, cvDisponible = false, langue = "fr" }: { photo?: ImagePortfolio; profil?: ProfilPublie | null; statutProfessionnel?: ProfilPublie["statut_professionnel"]; cvDisponible?: boolean; langue?: Langue }) {
+export function Hero({ photo, profil, statutProfessionnel, langue = "fr" }: { photo?: ImagePortfolio; profil?: ProfilPublie | null; statutProfessionnel?: ProfilPublie["statut_professionnel"]; langue?: Langue }) {
   const statut = statutProfessionnel ?? profil?.statut_professionnel;
   const badge = libelleDisponibilite(statut, langue);
   const IconeBadge = iconeDisponibilite(statut);
@@ -173,10 +173,7 @@ export function Hero({ photo, profil, statutProfessionnel, cvDisponible = false,
 
       <Conteneur className="relative z-10 lg:grid lg:min-h-[680px] lg:grid-cols-2 lg:items-center">
         <div className="hero-entree flex w-full flex-col gap-6 py-12 md:py-16 lg:py-24 lg:pr-8">
-          <p className="-rotate-2 text-[40px] font-bold leading-[1.2] text-texte-principal sm:text-5xl md:text-[56px]">
-            {langue === "en" ? "Hello" : "Bonjour"}
-          </p>
-          <p data-hero-title className="text-petit font-medium text-accent">
+          <p data-hero-title className="text-2xl font-bold uppercase leading-tight text-accent sm:text-3xl md:text-4xl">
             {profil?.titre ?? (langue === "en" ? "Community Manager & Digital Project Manager" : "Référent digital")}
           </p>
           {badge && IconeBadge && <p className="inline-flex w-fit items-center gap-2 rounded-pilule border border-gris-clair bg-secondaire px-4 py-2 text-petit font-medium text-accent" role="status"><IconeBadge aria-hidden="true" size={16} strokeWidth={2} />{badge}</p>}
@@ -201,7 +198,6 @@ export function Hero({ photo, profil, statutProfessionnel, cvDisponible = false,
             <Bouton variante="secondaire" href="#contact">
               {langue === "en" ? "Contact me" : "Me contacter"}
             </Bouton>
-            {cvDisponible && <Bouton variante="texte" href="/api/cv">{langue === "en" ? "Download my CV" : "Télécharger mon CV"}</Bouton>}
           </div>
         </div>
       </Conteneur>

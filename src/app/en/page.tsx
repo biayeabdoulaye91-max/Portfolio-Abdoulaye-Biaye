@@ -48,7 +48,7 @@ export default async function EnglishPage() {
     <>
       <BarreNavigation langue="en" />
       <main className="min-h-screen pt-16">
-        <Hero photo={{ src: "/images/portrait-abdoulaye-biaye.webp", alt: "Professional portrait of Abdoulaye Biaye in a white shirt" }} profil={profil} statutProfessionnel={contenus.profil?.statut_professionnel} cvDisponible={Boolean(contenus.profil?.cv_chemin)} langue="en" />
+        <Hero photo={{ src: "/images/portrait-abdoulaye-biaye.webp", alt: "Professional portrait of Abdoulaye Biaye in a white shirt" }} profil={profil} statutProfessionnel={contenus.profil?.statut_professionnel} langue="en" />
         <APropos profil={profil} langue="en" />
         <Competences competences={modeAdminActif ? anglais.competences : undefined} langue="en" />
         <Projets images={images} projets={modeAdminActif ? anglais.projets : undefined} langue="en" />
