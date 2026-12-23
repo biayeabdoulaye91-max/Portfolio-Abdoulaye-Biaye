@@ -7,6 +7,7 @@ import { Projets } from "@/components/public/projets";
 import { Experiences } from "@/components/public/experiences";
 import { Certifications } from "@/components/public/certifications";
 import { Contact } from "@/components/public/contact";
+import { SectionCv } from "@/components/public/section-cv";
 import { chargerImagesPubliees } from "@/lib/medias-publics";
 import { chargerContenusPublies } from "@/lib/contenus-publics";
 import type { Metadata } from "next";
@@ -44,6 +45,7 @@ export default async function Page() {
         <Projets images={images} projets={modeAdminActif ? contenus.projets : undefined} />
         <Experiences experiences={modeAdminActif ? contenus.experiences : undefined} />
         <Certifications elements={contenus.certifications} />
+        <SectionCv disponible={Boolean(contenus.profil?.cv_chemin)} />
         <Contact profil={profil} liensSociaux={profil ? contenus.liensSociaux : undefined} />
       </main>
 

@@ -8,6 +8,7 @@ import { Projets } from "@/components/public/projets";
 import { Experiences } from "@/components/public/experiences";
 import { Certifications } from "@/components/public/certifications";
 import { Contact } from "@/components/public/contact";
+import { SectionCv } from "@/components/public/section-cv";
 import { chargerImagesPubliees } from "@/lib/medias-publics";
 import { appliquerTraductionsAnglaises, chargerContenusPublies } from "@/lib/contenus-publics";
 
@@ -53,6 +54,7 @@ export default async function EnglishPage() {
         <Projets images={images} projets={modeAdminActif ? anglais.projets : undefined} langue="en" />
         <Experiences experiences={modeAdminActif ? anglais.experiences : undefined} langue="en" />
         <Certifications elements={anglais.certifications} langue="en" />
+        <SectionCv disponible={Boolean(contenus.profil?.cv_chemin)} langue="en" />
         <Contact profil={profil} liensSociaux={profil ? anglais.liensSociaux : undefined} langue="en" />
       </main>
       <PiedPage langue="en" liensSociauxPublies={modeAdminActif ? anglais.liensSociaux : null} />

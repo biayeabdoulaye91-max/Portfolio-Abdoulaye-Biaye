@@ -18,12 +18,14 @@ type LienNavigation = {
 const liensParDefaut: LienNavigation[] = [
   { label: "Projets", href: "#projets" },
   { label: "À propos", href: "#a-propos" },
+  { label: "CV", href: "/#cv" },
   { label: "Contact", href: "#contact" },
 ];
 
 const liensParDefautEn: LienNavigation[] = [
   { label: "Projects", href: "#projets" },
   { label: "About", href: "#a-propos" },
+  { label: "CV", href: "/en#cv" },
   { label: "Contact", href: "#contact" },
 ];
 
