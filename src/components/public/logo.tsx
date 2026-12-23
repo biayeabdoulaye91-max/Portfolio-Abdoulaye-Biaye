@@ -21,8 +21,12 @@ export function Logo({ className, langue = "fr", inverse = false }: LogoProps) {
           {Array.from({ length: 7 }, (_, index) => (
             <span key={index} className={styles.tranche} style={{ transform: `translateZ(-${(index + 1) * 0.8}px)` }} />
           ))}
-          <Image src="/logo-abdoulaye-biaye-clair.png" alt="" width={900} height={507} className={cn(styles.face, styles.claire)} />
-          <Image src="/logo-abdoulaye-biaye.png" alt="" width={900} height={507} className={cn(styles.face, styles.sombre)} />
+          <Image src="/logo-abdoulaye-biaye-clair.png" alt="" width={900} height={507} className={cn(styles.face, styles.claire, styles.recto)} />
+          <Image src="/logo-abdoulaye-biaye.png" alt="" width={900} height={507} className={cn(styles.face, styles.sombre, styles.recto)} />
+          <span className={styles.verso}>
+            <Image src="/logo-abdoulaye-biaye-clair.png" alt="" width={900} height={507} className={cn(styles.face, styles.claire)} />
+            <Image src="/logo-abdoulaye-biaye.png" alt="" width={900} height={507} className={cn(styles.face, styles.sombre)} />
+          </span>
         </span>
       </span>
     </span>
