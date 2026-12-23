@@ -73,3 +73,34 @@ html.dark .border-gris-clair,
 html.dark .border-gris-moyen,
 html.dark .border-principale { border-color: #6B7280; }
 html.dark [class~="bg-fond-clair/95"] { background-color: rgb(11 15 20 / 95%); }
+
+/* Apparition des compétences et de leurs outils au défilement. */
+@keyframes entree-competence {
+  from { opacity: 0; transform: perspective(900px) translateY(30px) rotateX(7deg); }
+  to { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0); }
+}
+@keyframes entree-outil {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.competence-carte.scroll-reveal-visible {
+  animation: entree-competence 650ms cubic-bezier(.2,.75,.25,1) var(--delai-carte, 0ms) both;
+}
+.competence-carte.scroll-reveal-visible .competence-outil {
+  animation: entree-outil 380ms ease-out both;
+  animation-delay: calc(var(--delai-carte, 0ms) + 260ms);
+}
+.competence-carte.scroll-reveal-visible .competence-outil:nth-child(2) { animation-delay: calc(var(--delai-carte, 0ms) + 320ms); }
+.competence-carte.scroll-reveal-visible .competence-outil:nth-child(3) { animation-delay: calc(var(--delai-carte, 0ms) + 380ms); }
+.competence-carte.scroll-reveal-visible .competence-outil:nth-child(4) { animation-delay: calc(var(--delai-carte, 0ms) + 440ms); }
+.competence-carte.scroll-reveal-visible .competence-outil:nth-child(5) { animation-delay: calc(var(--delai-carte, 0ms) + 500ms); }
+.competence-carte.scroll-reveal-visible .competence-outil:nth-child(6) { animation-delay: calc(var(--delai-carte, 0ms) + 560ms); }
+.competence-contenu, .competence-icone { transition: transform 250ms ease, box-shadow 250ms ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .competence-contenu:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgb(66 169 245 / 18%); }
+  .competence-contenu:hover .competence-icone { transform: rotate(-9deg) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .competence-carte.scroll-reveal-visible, .competence-carte.scroll-reveal-visible .competence-outil { animation: none; }
+  .competence-contenu, .competence-icone { transition: none; }
+}

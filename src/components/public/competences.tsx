@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Conteneur } from "@/components/ui/conteneur";
 import type { Langue } from "@/lib/localisation";
+import type { CSSProperties } from "react";
 
 type Outil = { nom: string; icone: LucideIcon };
 type Domaine = { nom: string; icone: LucideIcon; outils: Outil[] };
@@ -135,29 +136,32 @@ export function Competences({ langue = "fr" }: { competences?: unknown[]; langue
   return (
     <section
       id="competences"
-      data-scroll-reveal
       className="py-16 md:py-24"
       aria-labelledby="competences-titre"
     >
       <Conteneur>
         <h2
           id="competences-titre"
-          className="mb-8 text-titre-2 md:text-titre-2-md text-texte-principal animate-fondu-vers-haut"
+          data-scroll-reveal
+          className="mb-8 text-titre-2 md:text-titre-2-md text-texte-principal"
         >
           {langue === "en" ? "Skills" : "Compétences"}
         </h2>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {domainesAffiches.map((domaine) => {
+          {domainesAffiches.map((domaine, index) => {
             const IconeDomaine = domaine.icone;
             return (
               <article
                 key={domaine.nom}
-                className="flex flex-col gap-5 rounded-carte bg-white p-6 shadow-carte transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-carte-survol motion-reduce:transform-none motion-reduce:transition-none animate-fondu-vers-haut"
+                data-scroll-reveal
+                className="competence-carte"
+                style={{ "--delai-carte": `${(index % 2) * 110}ms` } as CSSProperties}
               >
+                <div className="competence-contenu flex h-full flex-col gap-5 rounded-carte bg-white p-6 shadow-carte">
                 <div className="flex items-center gap-3">
                   <span
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-champ bg-secondaire text-accent"
+                    className="competence-icone flex h-11 w-11 shrink-0 items-center justify-center rounded-champ bg-secondaire text-accent"
                     aria-hidden="true"
                   >
                     <IconeDomaine size={21} />
@@ -178,7 +182,7 @@ export function Competences({ langue = "fr" }: { competences?: unknown[]; langue
                     return (
                       <li
                         key={outil.nom}
-                        className="inline-flex items-center gap-2 rounded-pilule bg-secondaire/60 px-3 py-2 text-petit text-texte-secondaire"
+                        className="competence-outil inline-flex items-center gap-2 rounded-pilule bg-secondaire/60 px-3 py-2 text-petit text-texte-secondaire"
                       >
                         <IconeOutil size={16} className="shrink-0 text-accent" aria-hidden="true" />
                         {outil.nom}
@@ -186,6 +190,7 @@ export function Competences({ langue = "fr" }: { competences?: unknown[]; langue
                     );
                   })}
                 </ul>
+                </div>
               </article>
             );
           })}
